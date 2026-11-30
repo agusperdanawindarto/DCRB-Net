@@ -1,0 +1,174 @@
+{
+  "verified_count": 8,
+  "planned_count": 15,
+  "runs": [
+    {
+      "run": "DCRBNet_no_source_dispersion_seed42",
+      "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-source-dispersion-seed42-private",
+      "epochs": 60,
+      "selected_validation_epoch": 56,
+      "metrics": {
+        "run": "DCRBNet_no_source_dispersion_seed42",
+        "seed": 42,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8244976483551983,
+        "validation_mean_iou": 0.7324902129107097,
+        "external_test_images": 196,
+        "external_mean_dice": 0.48313151656336406,
+        "external_mean_iou": 0.399217584911159
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_spatial_reliability_seed42",
+      "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-spatial-reliability-seed42-private",
+      "epochs": 60,
+      "selected_validation_epoch": 54,
+      "metrics": {
+        "run": "DCRBNet_no_spatial_reliability_seed42",
+        "seed": 42,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8237545310477138,
+        "validation_mean_iou": 0.7304046992735174,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4379887194538473,
+        "external_mean_iou": 0.35802133340794073
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_boundary_gate_seed42",
+      "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-boundary-gate-seed42-private",
+      "epochs": 60,
+      "selected_validation_epoch": 55,
+      "metrics": {
+        "run": "DCRBNet_no_boundary_gate_seed42",
+        "seed": 42,
+        "validation_images": 323,
+        "validation_mean_dice": 0.823873346199498,
+        "validation_mean_iou": 0.7303378785228412,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4338933817646992,
+        "external_mean_iou": 0.345611565462485
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_boundary_loss_seed42",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-loss-seed42-private",
+      "epochs": 60,
+      "selected_validation_epoch": 59,
+      "metrics": {
+        "run": "DCRBNet_no_boundary_loss_seed42",
+        "seed": 42,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8277178847819376,
+        "validation_mean_iou": 0.7373444764442577,
+        "external_test_images": 196,
+        "external_mean_dice": 0.47298832479782055,
+        "external_mean_iou": 0.3918798757702843
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_photometric_consistency_seed42",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-photometric-consistency-seed42",
+      "epochs": 60,
+      "selected_validation_epoch": 58,
+      "metrics": {
+        "run": "DCRBNet_no_photometric_consistency_seed42",
+        "seed": 42,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8226483511221494,
+        "validation_mean_iou": 0.7317388408198007,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4678144156572422,
+        "external_mean_iou": 0.3807802290499585
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_source_dispersion_seed123",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-source-dispersion-seed123-private",
+      "epochs": 60,
+      "selected_validation_epoch": 56,
+      "metrics": {
+        "run": "DCRBNet_no_source_dispersion_seed123",
+        "seed": 123,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8303104327147777,
+        "validation_mean_iou": 0.7395113045163294,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4414568621945869,
+        "external_mean_iou": 0.35554895367754163
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_spatial_reliability_seed123",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-spatial-reliability-seed123-private",
+      "epochs": 60,
+      "selected_validation_epoch": 57,
+      "metrics": {
+        "run": "DCRBNet_no_spatial_reliability_seed123",
+        "seed": 123,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8334797251402587,
+        "validation_mean_iou": 0.7442432171925665,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4335787374011475,
+        "external_mean_iou": 0.35579385872895186
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    },
+    {
+      "run": "DCRBNet_no_boundary_gate_seed123",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-gate-seed123-private",
+      "epochs": 60,
+      "selected_validation_epoch": 59,
+      "metrics": {
+        "run": "DCRBNet_no_boundary_gate_seed123",
+        "seed": 123,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8319547365206666,
+        "validation_mean_iou": 0.741381309556046,
+        "external_test_images": 196,
+        "external_mean_dice": 0.40224221940785165,
+        "external_mean_iou": 0.32646997617608386
+      },
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "status": "PASS"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "frozen_only": true,
+  "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+  "records": 4302,
+  "boundary_tolerance_px": 2,
+  "grid": "256x256",
+  "surface": "8-neighbour inner contour",
+  "hd95_empty_policy": "both empty 0; one empty undefined, exclude from HD95 mean and report count",
+  "mac_scope": "Conv2d only; excludes other operators; both heads included",
+  "latency_scope": "CUDA model forward only; excludes I/O and CPU pre/postprocessing",
+  "note": "New inference outputs; compare archived overlap scores, do not replace original main results on mismatch"
+}

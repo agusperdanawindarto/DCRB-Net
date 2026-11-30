@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "archive_sha256": "18f6a9a22bb43c7e9fb36f6a6ead17a15e3b21568ee639fed85f51e855257536",
+  "verified_archive_files": 4308,
+  "prediction_masks_sha256_pass": 4302,
+  "prediction_masks_binary_256x256": 4302,
+  "overlap_rows_reproduced": 4302,
+  "max_overlap_diff": 2.9800970025029017e-08,
+  "boundary_summary_rows_verified": 18,
+  "efficiency_rows": 18,
+  "external_test_records": 1764,
+  "validation_records": 2538,
+  "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+  "scope": "Hash verification and numerical aggregation; timing not independently rebenchmarked; no clinical claims."
+}

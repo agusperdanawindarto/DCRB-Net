@@ -63,7 +63,7 @@ All values below are percentages, mean ± sample standard deviation across seeds
 
 ![External ETIS Dice and IoU, mean and sample SD](figures/etis_comparison.png)
 
-Compared with pooled U-Net, DCRB-Net improves mean external Dice by **4.29 percentage points** and mean external IoU by **4.83 points**. The external Dice improvement is observed for all three seeds, but cross-seed dispersion increases. Pooling alone changes mean external Dice by −0.98 points relative to the single-source control. The single-source validation set differs from the pooled validation set; direct comparisons between those internal validation averages are not equivalent. No statistical significance, clinical readiness, or component-specific causal effect is claimed.
+Compared with pooled U-Net, DCRB-Net improves mean external Dice by **4.29 percentage points** and mean external IoU by **4.83 points**. The external Dice improvement is observed for all three seeds, but cross-seed dispersion increases. Pooling alone changes mean external Dice by −0.98 points relative to the single-source control. The single-source validation set differs from the pooled validation set; direct comparisons between those internal validation averages are not equivalent. Exploratory conditional statistical comparisons are reported below; no patient-level significance, clinical readiness, or component-specific causal effect is claimed.
 
 ### Per-seed external Dice (%)
 
@@ -99,7 +99,7 @@ All nine figures below are included in PNG and SVG format; the six numerical plo
 
 ![Research framework](figures/Fig1_Research_Framework_DCRB.png)
 
-**Manuscript Fig. 2 — Research framework.** The principal and companion studies motivate the research gap, followed by proposed reliability-guided fusion, controlled experiments and external evaluation. PolypGen, boundary metrics, ablations and efficiency appearing in this planning diagram are proposed extensions, not completed results. [SVG](figures/Fig1_Research_Framework_DCRB.svg).
+**Manuscript Fig. 2 — Research framework.** The principal and companion studies motivate the research gap, followed by proposed reliability-guided fusion, controlled experiments and external evaluation. The diagram predates the supplementary evaluation. PolypGen remains untested; boundary and efficiency evaluations are complete and ablations are tracked below. [SVG](figures/Fig1_Research_Framework_DCRB.svg).
 
 ![Primary reference pipeline](figures/Fig2_Primary_Reference_Study_Pipeline.png)
 
@@ -147,11 +147,19 @@ Three ETIS image pairs share exact image hashes but have different annotations. 
 
 The descriptive ranking remains unchanged after equal weighting by unique image hash. This does not establish patient independence or statistical significance. See [duplicate audit](data_audit/ETIS_DUPLICATE_LABEL_AUDIT.md), [per-seed sensitivity CSV](results/etis_duplicate_sensitivity.csv), and [descriptive summary JSON](results/etis_descriptive_summary.json).
 
-### D. Qualitative segmentation evidence — pending
+### D. Supplementary evidence — verified snapshot (30 November 2026)
 
-The verified run artifacts contain per-image Dice and IoU but no exported prediction masks or contour overlays. Actual original-image/ground-truth/prediction panels require inference using the validation-selected checkpoints and authorized data access; no synthetic or illustrative masks are substituted. Boundary F-score, surface distances, ablations, matched contemporary comparators and computational efficiency remain unevaluated. These limits are retained explicitly for manuscript preparation.
+Frozen evaluation of the nine validation-selected checkpoints reproduced all 4,302 archived per-image overlap records (1,764 ETIS and 2,538 validation). Prediction masks remain in the authorized local archive; no raw medical images or private masks are redistributed. Boundary F1 and normalized surface Dice (NSD) use a 2-pixel tolerance on the 256 × 256 grid. HD95 excludes one-empty cases; the counts are reported because missingness differs by model. DCRB-Net external BF1 is 30.80% versus 25.03% for pooled U-Net, but one-empty cases increase from 55 to 82 of 588 evaluations. Forward latency and Conv2d MACs quantify the cost, not end-to-end clinical throughput.
 
-To regenerate the additional evaluation plots and sensitivity analysis, run the script [plot_extended_results.py](scripts/plot_extended_results.py).
+- [Boundary aggregate](results/supplementary_20261130/boundary_aggregate.csv)
+- [Computational efficiency](results/supplementary_20261130/computational_efficiency.csv)
+- [Evaluation protocol](results/supplementary_20261130/evaluation_protocol.json)
+- [Frozen evaluation verification](results/supplementary_20261130/frozen_verification.json)
+- [Paired exploratory statistics](results/supplementary_20261130/paired_statistics.csv)
+- [Statistical protocol and outputs](results/supplementary_20261130/statistical_analysis.json)
+- [Validated ablation ledger](results/supplementary_20261130/ablation_ledger.json) — 8/15 PASS; remaining runs are not reported as completed.
+
+The exploratory analysis groups 196 ETIS records into 193 exact image hashes and conditions on the three trained seeds. The architecture Dice contrast is +4.25 percentage points (pointwise 95% bootstrap interval 2.34–6.20); the seed-level exact two-sided p-value is 0.25 before correction. Image-hash groups are not known to be independent patients. The incomplete ablation ledger must not be used for definitive component attribution. Removing source dispersion can improve ETIS Dice in observed seeds, so the mechanism should be interpreted cautiously.
 
 ## Repository layout and reproducibility
 
@@ -175,7 +183,7 @@ To regenerate the plots, install matplotlib and run `python scripts/plot_results
 
 ## Scope and outstanding evidence
 
-The completed study covers three controlled architectures × three training seeds, with held-out ETIS evaluation. The manuscript also plans source-statistic, reliability, boundary and photometric-consistency ablations; boundary-sensitive metrics; efficiency measurements; prediction-mask panels; additional matched literature comparators and optional PolypGen testing. These are **not claimed as completed**. Patient/video-grouped splits and near-duplicate audits require additional evidence; inferential statistics have not been established. Published benchmark outcomes obtained under incompatible conditions should remain separate. This repository documents research prototypes, not clinical deployment software.
+The completed main study covers three controlled configurations × three seeds. Frozen prediction export, boundary metrics, efficiency and exploratory statistics are archived. Ablations are in progress (8/15 verified in this snapshot); matched contemporary comparators and PolypGen remain untested. Patient/video independence and near-duplicate auditing remain unresolved. No clinical deployment or state-of-the-art claim is made.
 
 ## References and access
 
