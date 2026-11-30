@@ -1,0 +1,36 @@
+{
+  "seed": 123,
+  "selection": "10th, 50th, 90th percentile rank of DCRB-Net minus pooled U-Net paired per-image Dice, ties by sample ID",
+  "model_order": [
+    "U-Net Kvasir-only",
+    "U-Net pooled",
+    "DCRB-Net"
+  ],
+  "cases": [
+    {
+      "id": "ETIS-Larib/40",
+      "dice": [
+        0.86876,
+        0.55254,
+        0.42918
+      ]
+    },
+    {
+      "id": "ETIS-Larib/60",
+      "dice": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "ETIS-Larib/10",
+      "dice": [
+        0.41992,
+        0.47492,
+        0.76301
+      ]
+    }
+  ],
+  "scope": "Numerical provenance only; no medical image or mask pixels"
+}

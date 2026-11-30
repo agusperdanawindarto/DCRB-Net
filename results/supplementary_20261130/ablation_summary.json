@@ -1,0 +1,148 @@
+{
+  "method": "Arithmetic mean, sample SD (n=3); deltas = ablation minus full model, percentage points; exact two-sided paired seed sign-flip, Holm five Dice tests",
+  "summary": [
+    {
+      "configuration": "Full DCRB-Net",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.8352295100950556,
+      "validation_mean_dice_sd": 0.001632524941995833,
+      "validation_mean_iou_mean": 0.7468929800873588,
+      "validation_mean_iou_sd": 0.001657402270063718,
+      "external_mean_dice_mean": 0.425043874665651,
+      "external_mean_dice_sd": 0.03931680968244782,
+      "external_mean_iou_mean": 0.34790194232455035,
+      "external_mean_iou_sd": 0.03866758959154398,
+      "external_dice_delta_pp": 0,
+      "external_dice_seed_delta_pp": [
+        0,
+        0,
+        0
+      ],
+      "exact_seed_signflip_p": null
+    },
+    {
+      "configuration": "No Source Dispersion",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.8277505147950587,
+      "validation_mean_dice_sd": 0.002967700918458129,
+      "validation_mean_iou_mean": 0.7376926267056555,
+      "validation_mean_iou_sd": 0.0045728747787434736,
+      "external_mean_dice_mean": 0.4526116282113073,
+      "external_mean_dice_sd": 0.02674790041267103,
+      "external_mean_iou_mean": 0.3700032506491462,
+      "external_mean_iou_sd": 0.025300817458435914,
+      "external_dice_delta_pp": 2.756775354565629,
+      "external_dice_seed_delta_pp": [
+        1.2790692457407549,
+        3.642493002709185,
+        3.3487638152469468
+      ],
+      "exact_seed_signflip_p": 0.25,
+      "holm_p_5": 1
+    },
+    {
+      "configuration": "No Spatial Reliability",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.8299613086655907,
+      "validation_mean_dice_sd": 0.005391225673411749,
+      "validation_mean_iou_mean": 0.7397967282527286,
+      "validation_mean_iou_sd": 0.008137562243064212,
+      "external_mean_dice_mean": 0.4265619420930333,
+      "external_mean_dice_sd": 0.016124081835001084,
+      "external_mean_iou_mean": 0.3482414191289407,
+      "external_mean_iou_sd": 0.015051520823552702,
+      "external_dice_delta_pp": 0.1518067427382271,
+      "external_dice_seed_delta_pp": [
+        -3.235210465210919,
+        2.8546805233652437,
+        0.8359501700603567
+      ],
+      "exact_seed_signflip_p": 1,
+      "holm_p_5": 1
+    },
+    {
+      "configuration": "No Boundary Gate",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.8302720453006316,
+      "validation_mean_dice_sd": 0.005745238474746391,
+      "validation_mean_iou_mean": 0.7396803112301278,
+      "validation_mean_iou_sd": 0.008618757555463359,
+      "external_mean_dice_mean": 0.4125291685090793,
+      "external_mean_dice_sd": 0.018506170740985817,
+      "external_mean_iou_mean": 0.3326219923242803,
+      "external_mean_iou_sd": 0.011254521282401364,
+      "external_dice_delta_pp": -1.2514706156571724,
+      "external_dice_seed_delta_pp": [
+        -3.6447442341257297,
+        -0.27897127596434035,
+        0.16930366311855294
+      ],
+      "exact_seed_signflip_p": 0.5,
+      "holm_p_5": 1
+    },
+    {
+      "configuration": "No Boundary Loss",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.832979250713031,
+      "validation_mean_dice_sd": 0.006726433065718733,
+      "validation_mean_iou_mean": 0.7442876462201894,
+      "validation_mean_iou_sd": 0.007721335655654228,
+      "external_mean_dice_mean": 0.45491046107666905,
+      "external_mean_dice_sd": 0.01566309455476052,
+      "external_mean_iou_mean": 0.37468039360030964,
+      "external_mean_iou_sd": 0.01491278644807843,
+      "external_dice_delta_pp": 2.9866586411018026,
+      "external_dice_seed_delta_pp": [
+        0.26475006918640354,
+        4.131463756368515,
+        4.56376209775049
+      ],
+      "exact_seed_signflip_p": 0.25,
+      "holm_p_5": 1
+    },
+    {
+      "configuration": "No Photometric Consistency",
+      "seeds": [
+        42,
+        123,
+        2025
+      ],
+      "validation_mean_dice_mean": 0.8279279406673204,
+      "validation_mean_dice_sd": 0.005480910573728044,
+      "validation_mean_iou_mean": 0.7367091560459583,
+      "validation_mean_iou_sd": 0.006339000612162327,
+      "external_mean_dice_mean": 0.4230261014026395,
+      "external_mean_dice_sd": 0.049240975500063074,
+      "external_mean_iou_mean": 0.34013613106767054,
+      "external_mean_iou_sd": 0.04374493968581135,
+      "external_dice_delta_pp": -0.20177732630114642,
+      "external_dice_seed_delta_pp": [
+        -0.25264084487143235,
+        2.5934461960626543,
+        -2.946137330094661
+      ],
+      "exact_seed_signflip_p": 0.75,
+      "holm_p_5": 1
+    }
+  ]
+}

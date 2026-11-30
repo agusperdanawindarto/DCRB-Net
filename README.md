@@ -36,7 +36,7 @@ Source mounts: [Kvasir-SEG](https://www.kaggle.com/datasets/ipythonx/kvasirseg),
 
 | Item | Executed setting |
 |---|---|
-| Input and mask | RGB 256 × 256, bilinear image / nearest-neighbor mask resize; mask threshold ≥127 |
+| Input and mask | RGB 256 × 256, bilinear image / nearest-neighbor mask resize; mask intensity threshold >127 |
 | Training seeds | 42, 123, 2025 |
 | Optimizer | AdamW, learning rate 2e-4, weight decay 1e-4 |
 | Batch and budget | Batch 8; 100 optimizer batches per epoch for each arm |
@@ -51,7 +51,7 @@ Source mounts: [Kvasir-SEG](https://www.kaggle.com/datasets/ipythonx/kvasirseg),
 
 Each pooled epoch draws a deterministic shuffled subset of 800 training observations, rather than traversing all 1,289 images, to match the baseline's optimizer-update budget. The proposed consistency term adds an auxiliary forward pass; equal optimizer updates do not imply equal FLOPs. Training used Kaggle CUDA/Tesla T4, with original source notebook preserved. Proposed runs use the AMP/EMA dtype correction and pass an on-GPU regression check.
 
-## Verified results — 9/9 runs
+## Verified main results — 9/9 runs (24/24 total including ablations)
 
 All values below are percentages, mean ± sample standard deviation across seeds (not confidence intervals).
 
@@ -99,7 +99,7 @@ All nine figures below are included in PNG and SVG format; the six numerical plo
 
 ![Research framework](figures/Fig1_Research_Framework_DCRB.png)
 
-**Manuscript Fig. 2 — Research framework.** The principal and companion studies motivate the research gap, followed by proposed reliability-guided fusion, controlled experiments and external evaluation. The diagram predates the supplementary evaluation. PolypGen remains untested; boundary and efficiency evaluations are complete and ablations are tracked below. [SVG](figures/Fig1_Research_Framework_DCRB.svg).
+**Manuscript Fig. 2 — Research framework.** The principal and companion studies motivate the research gap, followed by proposed reliability-guided fusion, controlled experiments and external evaluation. The diagram predates the supplementary evaluation. PolypGen remains untested; boundary and efficiency evaluations and all 15 ablations are complete. [SVG](figures/Fig1_Research_Framework_DCRB.svg).
 
 ![Primary reference pipeline](figures/Fig2_Primary_Reference_Study_Pipeline.png)
 
@@ -157,9 +157,24 @@ Frozen evaluation of the nine validation-selected checkpoints reproduced all 4,3
 - [Frozen evaluation verification](results/supplementary_20261130/frozen_verification.json)
 - [Paired exploratory statistics](results/supplementary_20261130/paired_statistics.csv)
 - [Statistical protocol and outputs](results/supplementary_20261130/statistical_analysis.json)
-- [Validated ablation ledger](results/supplementary_20261130/ablation_ledger.json) — 8/15 PASS; remaining runs are not reported as completed.
+- [Validated ablation ledger](results/supplementary_20261130/ablation_ledger.json) — 15/15 PASS; all planned supplementary training complete.
 
-The exploratory analysis groups 196 ETIS records into 193 exact image hashes and conditions on the three trained seeds. The architecture Dice contrast is +4.25 percentage points (pointwise 95% bootstrap interval 2.34–6.20); the seed-level exact two-sided p-value is 0.25 before correction. Image-hash groups are not known to be independent patients. The incomplete ablation ledger must not be used for definitive component attribution. Removing source dispersion can improve ETIS Dice in observed seeds, so the mechanism should be interpreted cautiously.
+The exploratory analysis groups 196 ETIS records into 193 exact image hashes and conditions on the three trained seeds. The architecture Dice contrast is +4.25 percentage points (pointwise 95% bootstrap interval 2.34–6.20); the seed-level exact two-sided p-value is 0.25 before correction. Image-hash groups are not known to be independent patients. All 15 one-component interventions passed local artifact verification (11 files/run; 1,808 manifest pairs; same fixed split, three seeds, Tesla T4 CUDA). Twelve ran on ardhanabdillah and three on niluhwiwiksrirahayu; no TPU results were pooled. Full DCRB-Net remains the originally evaluated proposed configuration. Removal of source dispersion and boundary loss increases ETIS Dice at all three seeds; the boundary gate has a favorable mean association but not uniformly across seeds. Spatial reliability and photometric consistency have mixed effects. The exact paired seed sign-flip test (eight patterns, five Dice comparisons with Holm adjustment) is exploratory, with minimum unadjusted two-sided p=0.25. No ablation is selected on ETIS. Ablation overlap results cannot establish component-specific boundary improvements. Independent checkpoint inference is not part of the ablation verification; medical images and masks remain restricted.
+
+### E. Complete component ablation (manuscript Table 5 and Fig. 8)
+
+| Configuration | Seed 42 | Seed 123 | Seed 2025 | ETIS Dice mean ± SD (%) | ETIS IoU mean ± SD (%) | Δ Dice (pp) |
+|---|---:|---:|---:|---:|---:|---:|
+| Full DCRB-Net | 47.03 | 40.50 | 39.98 | 42.50 ± 3.93 | 34.79 ± 3.87 | 0.00 |
+| No Source Dispersion | 48.31 | 44.15 | 43.32 | 45.26 ± 2.67 | 37.00 ± 2.53 | 2.76 |
+| No Spatial Reliability | 43.80 | 43.36 | 40.81 | 42.66 ± 1.61 | 34.82 ± 1.51 | 0.15 |
+| No Boundary Gate | 43.39 | 40.22 | 40.15 | 41.25 ± 1.85 | 33.26 ± 1.13 | -1.25 |
+| No Boundary Loss | 47.30 | 44.63 | 44.54 | 45.49 ± 1.57 | 37.47 ± 1.49 | 2.99 |
+| No Photometric Consistency | 46.78 | 43.10 | 37.03 | 42.30 ± 4.92 | 34.01 ± 4.37 | -0.20 |
+
+[Per-seed overlap CSV](results/supplementary_20261130/ablation_per_seed.csv) · [Aggregate CSV](results/supplementary_20261130/ablation_aggregate.csv) · [Paired seed statistics](results/supplementary_20261130/ablation_summary.json)
+
+The manuscript Fig. 7 contains real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The numerical selection record is public; image and mask pixels remain in the authorized local archive.
 
 ## Repository layout and reproducibility
 
@@ -183,7 +198,7 @@ To regenerate the plots, install matplotlib and run `python scripts/plot_results
 
 ## Scope and outstanding evidence
 
-The completed main study covers three controlled configurations × three seeds. Frozen prediction export, boundary metrics, efficiency and exploratory statistics are archived. Ablations are in progress (8/15 verified in this snapshot); matched contemporary comparators and PolypGen remain untested. Patient/video independence and near-duplicate auditing remain unresolved. No clinical deployment or state-of-the-art claim is made.
+The completed main study covers three controlled configurations × three seeds. Frozen prediction export, boundary metrics, efficiency and exploratory statistics are archived. All 15 ablations are verified (24/24 total); matched contemporary comparators and PolypGen remain untested. Patient/video independence and near-duplicate auditing remain unresolved. No clinical deployment or state-of-the-art claim is made.
 
 ## References and access
 

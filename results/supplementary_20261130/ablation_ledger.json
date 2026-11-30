@@ -1,12 +1,23 @@
 {
-  "verified_count": 8,
+  "verified_count": 15,
   "planned_count": 15,
+  "primary_verified_count": 9,
+  "total_verified_count": 24,
+  "verification_scope": "Local artifact validation, not independent ablation inference; original reports retain historical scope.",
   "runs": [
     {
       "run": "DCRBNet_no_source_dispersion_seed42",
       "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-source-dispersion-seed42-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 56,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": null,
+      "notebook_sha256": null,
+      "ablation_definition": "Disable source-EMA update and source dispersion; preserve other gates and photometric consistency.",
       "metrics": {
         "run": "DCRBNet_no_source_dispersion_seed42",
         "seed": 42,
@@ -17,17 +28,22 @@
         "external_mean_dice": 0.48313151656336406,
         "external_mean_iou": 0.399217584911159
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "Archived SHA256 validation; no independent inference claimed",
+      "original_verification_scope": "Single seed screening; remaining 14 runs not claimed complete."
     },
     {
       "run": "DCRBNet_no_spatial_reliability_seed42",
       "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-spatial-reliability-seed42-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 54,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": null,
+      "notebook_sha256": null,
+      "ablation_definition": "Replace learned spatial reliability by unity; retain explicit channel stability attenuation.",
       "metrics": {
         "run": "DCRBNet_no_spatial_reliability_seed42",
         "seed": 42,
@@ -38,17 +54,22 @@
         "external_mean_dice": 0.4379887194538473,
         "external_mean_iou": 0.35802133340794073
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "Archived SHA256 validation; no independent inference claimed",
+      "original_verification_scope": "Single seed screening; remaining 14 runs not claimed complete."
     },
     {
       "run": "DCRBNet_no_boundary_gate_seed42",
       "kernel": "niluhwiwiksrirahayu/dcrb-ablate-no-boundary-gate-seed42-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 55,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": null,
+      "notebook_sha256": null,
+      "ablation_definition": "Replace learned local boundary gate by unity; keep normalized content contribution and auxiliary edge supervision.",
       "metrics": {
         "run": "DCRBNet_no_boundary_gate_seed42",
         "seed": 42,
@@ -59,17 +80,22 @@
         "external_mean_dice": 0.4338933817646992,
         "external_mean_iou": 0.345611565462485
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "Archived SHA256 validation; no independent inference claimed",
+      "original_verification_scope": "Single seed screening; checkpoint file hashes verified; no TPU pooling"
     },
     {
       "run": "DCRBNet_no_boundary_loss_seed42",
       "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-loss-seed42-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 59,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": null,
+      "ablation_definition": "Set edge supervision weight to zero; retain edge head, architecture, other losses and budget.",
       "metrics": {
         "run": "DCRBNet_no_boundary_loss_seed42",
         "seed": 42,
@@ -80,17 +106,22 @@
         "external_mean_dice": 0.47298832479782055,
         "external_mean_iou": 0.3918798757702843
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; no tensor deserialization (torch unavailable in CLI venv)",
+      "original_verification_scope": "Single-seed screening; no independent retraining or checkpoint inference"
     },
     {
       "run": "DCRBNet_no_photometric_consistency_seed42",
       "kernel": "ardhanabdillah/dcrb-ablate-no-photometric-consistency-seed42",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 58,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "779e5174df291e2eee6edecbfe53edf4e9ca7bf5f0e9248809b4be818e5721ca",
+      "ablation_definition": "Remove the auxiliary photometric-view forward and consistency objective; retain source EMA and edge supervision.",
       "metrics": {
         "run": "DCRBNet_no_photometric_consistency_seed42",
         "seed": 42,
@@ -101,17 +132,22 @@
         "external_mean_dice": 0.4678144156572422,
         "external_mean_iou": 0.3807802290499585
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
     },
     {
       "run": "DCRBNet_no_source_dispersion_seed123",
       "kernel": "ardhanabdillah/dcrb-ablate-no-source-dispersion-seed123-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 56,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "7ad26138fab56447f8c06cb64ebc130aab81233e95945cf728339107e1e94e74",
+      "ablation_definition": "Disable source-EMA update and source dispersion; preserve other gates and photometric consistency.",
       "metrics": {
         "run": "DCRBNet_no_source_dispersion_seed123",
         "seed": 123,
@@ -122,17 +158,22 @@
         "external_mean_dice": 0.4414568621945869,
         "external_mean_iou": 0.35554895367754163
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
     },
     {
       "run": "DCRBNet_no_spatial_reliability_seed123",
       "kernel": "ardhanabdillah/dcrb-ablate-no-spatial-reliability-seed123-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 57,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "201dfaa21a729fb604055c1e9276e56018794a24e38d7e6fa30e9ef58b84a878",
+      "ablation_definition": "Replace learned spatial reliability by unity; retain explicit channel stability attenuation.",
       "metrics": {
         "run": "DCRBNet_no_spatial_reliability_seed123",
         "seed": 123,
@@ -143,17 +184,22 @@
         "external_mean_dice": 0.4335787374011475,
         "external_mean_iou": 0.35579385872895186
       },
-      "verified_files": 11,
-      "verified_pairs": 1808,
-      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
-      "gpu": "Tesla T4",
-      "status": "PASS"
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
     },
     {
       "run": "DCRBNet_no_boundary_gate_seed123",
       "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-gate-seed123-private",
+      "status": "PASS",
       "epochs": 60,
       "selected_validation_epoch": 59,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "616150f630e504e590c1c49c831e4e3c54c6242f650d0d87a9ab8168d745edd4",
+      "ablation_definition": "Replace learned local boundary gate by unity; keep normalized content contribution and auxiliary edge supervision.",
       "metrics": {
         "run": "DCRBNet_no_boundary_gate_seed123",
         "seed": 123,
@@ -164,11 +210,190 @@
         "external_mean_dice": 0.40224221940785165,
         "external_mean_iou": 0.32646997617608386
       },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_boundary_loss_seed123",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-loss-seed123-private",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 57,
       "verified_files": 11,
       "verified_pairs": 1808,
       "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
       "gpu": "Tesla T4",
-      "status": "PASS"
+      "cuda": "13.0",
+      "notebook_sha256": "3d08408cf2815981fa42256c90ec183049a26b86c22cabf0f944fd84ba14b35f",
+      "ablation_definition": "Set edge supervision weight to zero; retain edge head, architecture, other losses and budget.",
+      "metrics": {
+        "run": "DCRBNet_no_boundary_loss_seed123",
+        "seed": 123,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8306618610040971,
+        "validation_mean_iou": 0.7429153360427951,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4463465697311802,
+        "external_mean_iou": 0.36535638774361673
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_photometric_consistency_seed123",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-photometric-consistency-seed123",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 56,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "0f2fcc841fb14a1f2c4de71af3e5fca33155beb779119c9f30f549bed866d42c",
+      "ablation_definition": "Remove the auxiliary photometric-view forward and consistency objective; retain source EMA and edge supervision.",
+      "metrics": {
+        "run": "DCRBNet_no_photometric_consistency_seed123",
+        "seed": 123,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8335901237989847,
+        "validation_mean_iou": 0.743847796620805,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4309663941281216,
+        "external_mean_iou": 0.3457883524708978
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_source_dispersion_seed2025",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-source-dispersion-seed2025-private",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 60,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "9041d4b62cddb992eabe0fa952d34e31dda52ec71fc902b8cc9afeec0ff2584e",
+      "ablation_definition": "Disable source-EMA update and source dispersion; preserve other gates and photometric consistency.",
+      "metrics": {
+        "run": "DCRBNet_no_source_dispersion_seed2025",
+        "seed": 2025,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8284434633152002,
+        "validation_mean_iou": 0.7410763626899274,
+        "external_test_images": 196,
+        "external_mean_dice": 0.4332465058759709,
+        "external_mean_iou": 0.35524321335873804
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_spatial_reliability_seed2025",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-spatial-reliability-seed2025",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 59,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "fc445c82723aa77fcd423ddd5d7c0f9b073c2c77ba944a00a4890b5dc454bbb1",
+      "ablation_definition": "Replace learned spatial reliability by unity; retain explicit channel stability attenuation.",
+      "metrics": {
+        "run": "DCRBNet_no_spatial_reliability_seed2025",
+        "seed": 2025,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8326496698087995,
+        "validation_mean_iou": 0.7447422682921019,
+        "external_test_images": 196,
+        "external_mean_dice": 0.408118369424105,
+        "external_mean_iou": 0.33090906524992947
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_boundary_gate_seed2025",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-gate-seed2025-private",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 51,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "aa3f1217e7d67ece36266e5821a52aa1706206fae8d43aab6235946f24581556",
+      "ablation_definition": "Replace learned local boundary gate by unity; keep normalized content contribution and auxiliary edge supervision.",
+      "metrics": {
+        "run": "DCRBNet_no_boundary_gate_seed2025",
+        "seed": 2025,
+        "validation_images": 323,
+        "validation_mean_dice": 0.83498805318173,
+        "validation_mean_iou": 0.7473217456114961,
+        "external_test_images": 196,
+        "external_mean_dice": 0.401451904354687,
+        "external_mean_iou": 0.325784435334272
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_boundary_loss_seed2025",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-boundary-loss-seed2025-private",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 60,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "7f2643778d89d8cd520a35526c9d15a90f1cba7091d1d332edcca6596544884f",
+      "ablation_definition": "Set edge supervision weight to zero; retain edge head, architecture, other losses and budget.",
+      "metrics": {
+        "run": "DCRBNet_no_boundary_loss_seed2025",
+        "seed": 2025,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8405580063530583,
+        "validation_mean_iou": 0.7526031261735152,
+        "external_test_images": 196,
+        "external_mean_dice": 0.44539648870100634,
+        "external_mean_iou": 0.36680491728702785
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
+    },
+    {
+      "run": "DCRBNet_no_photometric_consistency_seed2025",
+      "kernel": "ardhanabdillah/dcrb-ablate-no-photometric-consistency-seed2025",
+      "status": "PASS",
+      "epochs": 60,
+      "selected_validation_epoch": 51,
+      "verified_files": 11,
+      "verified_pairs": 1808,
+      "source_manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+      "gpu": "Tesla T4",
+      "cuda": "13.0",
+      "notebook_sha256": "104c16993b87d174a24d84549cc0a0cddacd49665f6a06958c9d85c911f420ec",
+      "ablation_definition": "Remove the auxiliary photometric-view forward and consistency objective; retain source EMA and edge supervision.",
+      "metrics": {
+        "run": "DCRBNet_no_photometric_consistency_seed2025",
+        "seed": 2025,
+        "validation_images": 323,
+        "validation_mean_dice": 0.8275453470808276,
+        "validation_mean_iou": 0.7345408306972695,
+        "external_test_images": 196,
+        "external_mean_dice": 0.37029749442255483,
+        "external_mean_iou": 0.29383981168215545
+      },
+      "checkpoint_verification": "SHA256 and PyTorch ZIP CRC; tensor deserialization not performed",
+      "original_verification_scope": "No independent retraining or checkpoint inference"
     }
   ]
 }
