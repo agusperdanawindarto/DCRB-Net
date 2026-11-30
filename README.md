@@ -163,6 +163,10 @@ The exploratory analysis groups 196 ETIS records into 193 exact image hashes and
 
 ### E. Complete component ablation (manuscript Table 5 and Fig. 8)
 
+![Paired seed-wise ETIS Dice differences](figures/DCRB_ablation_delta.png)
+
+**Manuscript Fig. 8.** Paired ablation-minus-full-model ETIS Dice differences in percentage points. Positive values favor the intervention on the fixed test records; diamonds denote seed means. [SVG](figures/DCRB_ablation_delta.svg) · [600 dpi PNG](figures/DCRB_ablation_delta.png). Regenerate with `python scripts/plot_ablation.py` from the repository root.
+
 | Configuration | Seed 42 | Seed 123 | Seed 2025 | ETIS Dice mean ± SD (%) | ETIS IoU mean ± SD (%) | Δ Dice (pp) |
 |---|---:|---:|---:|---:|---:|---:|
 | Full DCRB-Net | 47.03 | 40.50 | 39.98 | 42.50 ± 3.93 | 34.79 ± 3.87 | 0.00 |
