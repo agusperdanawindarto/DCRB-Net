@@ -180,6 +180,13 @@ The exploratory analysis groups 196 ETIS records into 193 exact image hashes and
 
 The manuscript Fig. 7 contains real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The numerical selection record is public; image and mask pixels remain in the authorized local archive.
 
+
+### F. Extended statistical sensitivity and literature context
+
+[Extended statistical results](results/supplementary_20261130/extended_ablation_statistics.json) use the 193 exact-image-hash groups, 100,000 bootstrap draws and 100,000 group sign-flips per contrast, with a separate Holm family of five ablation Dice tests. Removing source dispersion (+2.73 pp; pointwise 95% interval 1.32–4.21; adjusted group p=0.00092) or boundary loss (+2.94 pp; 1.53–4.43; adjusted group p=0.00045) improves conditional ETIS overlap; the other intervals span zero. These are retrospective, fixed-seed conditional results, not patient-level or seed-level superiority. All adjusted seed p-values equal 1. Leave-one-seed-out architecture Dice contrasts remain positive (+2.33 to +5.83 pp). Common-defined HD95 contrasts are negative in each seed (−31.57, −19.91, −5.03 px; n=162, 168, 157 paired records); empty predictions remain a limitation. [Reanalysis script](scripts/extended_statistics.py) requires the authorized local archive.
+
+Published external benchmark context (not matched experiments): FreqPolyp (Huang et al., 2026, DOI 10.1111/nyas.70399) reports ETIS Dice/IoU 83.1/71.1%; IECFNet (Liu et al., 2024, DOI 10.1038/s41598-024-62331-5) reports ETIS Dice 70.7% with 1,450 source training images and 352×352 inputs. These published values are higher than DCRB-Net's observed 42.50% Dice; protocol and metric equivalence has not been established. No SOTA superiority is claimed; matched contemporary retraining and independent external validation remain necessary.
+
 ## Repository layout and reproducibility
 
 - `notebooks/`: nine exact executed-configuration notebooks and kernel metadata plus the preserved reference notebook.

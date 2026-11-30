@@ -1,0 +1,165 @@
+{
+  "status": "COMPLETE",
+  "n_records": 196,
+  "n_hash_groups": 193,
+  "seeds": [
+    42,
+    123,
+    2025
+  ],
+  "bootstrap_replicates": 100000,
+  "signflip_replicates": 100000,
+  "rng_seed": 20261130,
+  "scope": "Retrospective conditional exploratory inference over exact image hash groups; not independent patients or new seeds; five Dice endpoints Holm-adjusted separately for image groups and seeds.",
+  "manifest_sha256": "bf30b3e1e63b7c2c22e8d0270cebda5839eb309be5e7542d8b28ba7df09804ee",
+  "frozen_input_sha256": "03df18c39cea3e83621aed880dfaac7feb730d5aaae99514896900bf9dd15a0a",
+  "ablation": [
+    {
+      "group_mean": 2.7340804507594214,
+      "ci95": [
+        1.3220424102060486,
+        4.205267077849358
+      ],
+      "group_p": 0.00022999770002299976,
+      "seed_p": 0.25,
+      "seed_means": [
+        1.034794608130799,
+        3.891088568871373,
+        3.276358175276093
+      ],
+      "leave_one_seed_out": [
+        3.5837233720737327,
+        2.155576391703446,
+        2.462941588501086
+      ],
+      "positive_groups": 100,
+      "negative_groups": 87,
+      "ties": 6,
+      "variant": "no_source_dispersion",
+      "group_p_holm5": 0.000919990800091999,
+      "seed_p_holm5": 1
+    },
+    {
+      "group_mean": 0.20009419047964552,
+      "ci95": [
+        -0.8275685511045535,
+        1.2630565940367964
+      ],
+      "group_p": 0.7088529114708852,
+      "seed_p": 1.0,
+      "seed_means": [
+        -3.317404782579085,
+        2.9120868256350274,
+        1.005600528382994
+      ],
+      "leave_one_seed_out": [
+        1.9588436770090107,
+        -1.1559021270980454,
+        -0.20265897847202874
+      ],
+      "positive_groups": 92,
+      "negative_groups": 94,
+      "ties": 7,
+      "variant": "no_spatial_reliability",
+      "group_p_holm5": 1,
+      "seed_p_holm5": 1
+    },
+    {
+      "group_mean": -1.2374712917213855,
+      "ci95": [
+        -2.6140219004616934,
+        0.13270563379704656
+      ],
+      "group_p": 0.08131918680813192,
+      "seed_p": 0.75,
+      "seed_means": [
+        -3.746563538136623,
+        -0.11041451294435889,
+        0.14456417591682502
+      ],
+      "leave_one_seed_out": [
+        0.017074831486233066,
+        -1.800999681109899,
+        -1.928489025540491
+      ],
+      "positive_groups": 75,
+      "negative_groups": 112,
+      "ties": 6,
+      "variant": "no_boundary_gate",
+      "group_p_holm5": 0.24395756042439576,
+      "seed_p_holm5": 1
+    },
+    {
+      "group_mean": 2.938856589513121,
+      "ci95": [
+        1.5315123866544036,
+        4.434682517612149
+      ],
+      "group_p": 8.99991000089999e-05,
+      "seed_p": 0.25,
+      "seed_means": [
+        0.03726400449748436,
+        4.164748276394673,
+        4.614557487647204
+      ],
+      "leave_one_seed_out": [
+        4.389652882020938,
+        2.3259107460723443,
+        2.1010061404460787
+      ],
+      "positive_groups": 99,
+      "negative_groups": 88,
+      "ties": 6,
+      "variant": "no_boundary_loss",
+      "group_p_holm5": 0.0004499955000449995,
+      "seed_p_holm5": 1
+    },
+    {
+      "group_mean": -0.19438089173233553,
+      "ci95": [
+        -1.5837237399555224,
+        1.1580390505530327
+      ],
+      "group_p": 0.7823421765782342,
+      "seed_p": 0.75,
+      "seed_means": [
+        -0.29770882052531666,
+        2.5660134074862873,
+        -2.851447262157977
+      ],
+      "leave_one_seed_out": [
+        -0.14271692733584485,
+        -1.5745780413416468,
+        1.1341522934804853
+      ],
+      "positive_groups": 91,
+      "negative_groups": 96,
+      "ties": 6,
+      "variant": "no_photometric_consistency",
+      "group_p_holm5": 1,
+      "seed_p_holm5": 1
+    }
+  ],
+  "main_dice_leave_one_seed_out": [
+    2.328587192266816,
+    4.60159835665958,
+    5.831821426042978
+  ],
+  "common_defined_hd95": [
+    {
+      "seed": 42,
+      "n": 162,
+      "delta_px": -31.56877162720029
+    },
+    {
+      "seed": 123,
+      "n": 168,
+      "delta_px": -19.91043978087485
+    },
+    {
+      "seed": 2025,
+      "n": 157,
+      "delta_px": -5.032022494313904
+    }
+  ]
+}
