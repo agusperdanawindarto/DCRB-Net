@@ -120,7 +120,7 @@ The following diagrams and quantitative plots correspond to the December 2026 Sp
 
 **Fig. 4 — Proposed DCRB-Net.** Three encoder/decoder stages with widths 24/48/96, a 192-channel bottleneck and three RBS modules. RBS uses only encoder features: normalized content C, local disagreement Q, appearance deviation A, and broadcast source dispersion V̂. The reliability branch estimates P and R = P/(1+V̂); the boundary gate G derives from Q. Fused skip output is the 1×1 projection of S·(0.5+0.5R)+0.5C·G. EMA updates use training sources only; frozen statistics are used during validation and testing. Named signal ports refer to the same tensors and avoid ambiguous crossings. [Vector PDF](figures/manuscript/Fig4.pdf) · [SVG](figures/manuscript/Fig4.svg) · [Matplotlib source](scripts/draw_manuscript_fig4.py).
 
-**Fig. 1** (dataset examples) and **Fig. 7** (actual frozen predictions on ETIS #40, #60 and #10) remain in the authorized local research archive and submission files. No restricted medical image or mask pixels are redistributed publicly.
+**Fig. 1** now visualizes the audited dataset allocation by source and role. **Fig. 7** visualizes archived numerical Dice scores on ETIS #40, #60 and #10 (seed 123). The underlying medical images and masks remain only in the authorized local research archive; neither revised figure reproduces medical image or annotation pixels.
 
 ### B. Quantitative results
 
@@ -195,7 +195,7 @@ The exploratory analysis groups 196 ETIS records into 193 exact image hashes and
 
 [Per-seed overlap CSV](results/supplementary_20261130/ablation_per_seed.csv) · [Aggregate CSV](results/supplementary_20261130/ablation_aggregate.csv) · [Paired seed statistics](results/supplementary_20261130/ablation_summary.json)
 
-The manuscript Fig. 7 contains real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The numerical selection record is public; image and mask pixels remain in the authorized local archive.
+The revised manuscript Fig. 7 plots archived Dice scores from real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The [numerical selection record](results/supplementary_20261130/qualitative_selection.json) is public; image and mask pixels remain in the authorized local archive.
 
 
 ### F. Extended statistical sensitivity and literature context
