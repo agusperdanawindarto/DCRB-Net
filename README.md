@@ -47,7 +47,7 @@ Source mounts: [Kvasir-SEG](https://www.kaggle.com/datasets/ipythonx/kvasirseg),
 
 | Item | Executed setting |
 |---|---|
-| Input and mask | RGB 256 × 256, bilinear image / nearest-neighbor mask resize; mask intensity threshold >127 |
+| Input and mask | RGB 256 × 256, scale RGB to [0,1], bilinear image / nearest-neighbor mask resize; mask intensity threshold ≥127 |
 | Training seeds | 42, 123, 2025 |
 | Optimizer | AdamW, learning rate 2e-4, weight decay 1e-4 |
 | Batch and budget | Batch 8; 100 optimizer batches per epoch for each arm |
@@ -106,21 +106,27 @@ Each value is a mean over the corresponding validation or external records. The 
 
 The following diagrams and quantitative plots correspond to the December 2026 Springer manuscript preparation. Files in figures/manuscript use manuscript numbering. Original earlier plots remain available for provenance.
 
-### A. Research framework and architecture (manuscript Figs. 2–4)
+### A. Preprocessing, research framework and architecture (manuscript Figs. 1–4)
+
+![Actual preprocessing summaries](figures/manuscript/Fig1.png)
+
+**Fig. 1 — Actual preprocessing summaries.** One audited image–mask pair per dataset: normalized RGB intensity distributions after bilinear resizing and scaling, and binary foreground/background proportions after nearest-neighbor resizing and threshold ≥127. These are examples, not dataset-wide estimates. Full original RGB and expert-mask panels remain in the authorized local QA archive.
 
 ![Executed research framework](figures/manuscript/Fig2.png)
 
 **Fig. 2 — Executed research framework.** Audited 1,808 image–mask pairs, source-wise fixed splits, three main configurations, five one-component interventions, validation-only selection, external evaluation, and RQ-aligned outputs. Solid arrows denote executed workflows; dashed arrows indicate literature motivation.
 
-![Primary reference conceptual framework](figures/manuscript/Fig3.png)
+![Implemented baseline versus proposed method](figures/manuscript/Fig3.png)
 
-**Fig. 3 — Primary reference framework.** Conceptual depiction of the dataset-combination study [13] with nine independently evaluated algorithms. The original architectures and training configurations were not reproduced as matched comparators.
+**Fig. 3 — Implemented baseline versus proposed method.** U-Net (B1/B2) uses raw encoder skips; DCRB-Net inserts three RBS modules, an auxiliary edge head, and intermittent photometric consistency. Shared components, proposed fusion and auxiliary training are visually distinguished; core formulas and loss terms accompany the architecture.
 
 ![DCRB-Net architecture](figures/manuscript/Fig4.png)
 
-**Fig. 4 — Proposed DCRB-Net.** Three encoder/decoder stages with widths 24/48/96, a 192-channel bottleneck and three RBS modules. RBS uses only encoder features: normalized content C, local disagreement Q, appearance deviation A, and broadcast source dispersion V̂. The reliability branch estimates P and R = P/(1+V̂); the boundary gate G derives from Q. Fused skip output is the 1×1 projection of S·(0.5+0.5R)+0.5C·G. EMA updates use training sources only; frozen statistics are used during validation and testing. Named signal ports refer to the same tensors and avoid ambiguous crossings. [Vector PDF](figures/manuscript/Fig4.pdf) · [SVG](figures/manuscript/Fig4.svg) · [Matplotlib source](scripts/draw_manuscript_fig4.py).
+**Fig. 4 — Expanded baseline and proposed DCRB-Net signal flow.** Three encoder/decoder stages with widths 24/48/96, a 192-channel bottleneck and three RBS modules. RBS uses only encoder features: normalized content C, local disagreement Q, appearance deviation A, and broadcast source dispersion V̂. The reliability branch estimates P and R = P/(1+V̂); the boundary gate G derives from Q. Fused skip output is the 1×1 projection of S·(0.5+0.5R)+0.5C·G. EMA updates use training sources only; frozen statistics are used during validation and testing. Named signal ports refer to the same tensors and avoid ambiguous crossings. The PNG is a preview of the updated vector artwork used in the local LaTeX submission. Older standalone Fig4 PDF/SVG and plotting script in this repository are historical, not the current submission artwork.
 
-**Fig. 1** now visualizes the audited dataset allocation by source and role. **Fig. 7** visualizes archived numerical Dice scores on ETIS #40, #60 and #10 (seed 123). The underlying medical images and masks remain only in the authorized local research archive; neither revised figure reproduces medical image or annotation pixels.
+![Actual model-generated segmentation outputs](figures/manuscript/Fig7.png)
+
+**Fig. 7 — Actual binary model-generated masks and Dice.** ETIS #40, #60 and #10 from the frozen seed-123 checkpoints, selected at the 10th, 50th and 90th percentile ranks of the paired DCRB-Net minus pooled U-Net Dice contrast. No original RGB or expert annotation pixels are reproduced.
 
 ### B. Quantitative results
 
@@ -166,7 +172,7 @@ The descriptive ranking remains unchanged after equal weighting by unique image 
 
 ### D. Supplementary evidence — verified snapshot (30 November 2026)
 
-Frozen evaluation of the nine validation-selected checkpoints reproduced all 4,302 archived per-image overlap records (1,764 ETIS and 2,538 validation). Prediction masks remain in the authorized local archive; no raw medical images or private masks are redistributed. Boundary F1 and normalized surface Dice (NSD) use a 2-pixel tolerance on the 256 × 256 grid. HD95 excludes one-empty cases; the counts are reported because missingness differs by model. DCRB-Net external BF1 is 30.80% versus 25.03% for pooled U-Net, but one-empty cases increase from 55 to 82 of 588 evaluations. Forward latency and Conv2d MACs quantify the cost, not end-to-end clinical throughput.
+Frozen evaluation of the nine validation-selected checkpoints reproduced all 4,302 archived per-image overlap records (1,764 ETIS and 2,538 validation). Full prediction archives remain in the authorized local archive; only the selected nine model-generated output masks are visualized in Fig. 7. No raw medical images or private expert masks are redistributed. Boundary F1 and normalized surface Dice (NSD) use a 2-pixel tolerance on the 256 × 256 grid. HD95 excludes one-empty cases; the counts are reported because missingness differs by model. DCRB-Net external BF1 is 30.80% versus 25.03% for pooled U-Net, but one-empty cases increase from 55 to 82 of 588 evaluations. Forward latency and Conv2d MACs quantify the cost, not end-to-end clinical throughput.
 
 - [Boundary aggregate](results/supplementary_20261130/boundary_aggregate.csv)
 - [Computational efficiency](results/supplementary_20261130/computational_efficiency.csv)
@@ -195,7 +201,7 @@ The exploratory analysis groups 196 ETIS records into 193 exact image hashes and
 
 [Per-seed overlap CSV](results/supplementary_20261130/ablation_per_seed.csv) · [Aggregate CSV](results/supplementary_20261130/ablation_aggregate.csv) · [Paired seed statistics](results/supplementary_20261130/ablation_summary.json)
 
-The revised manuscript Fig. 7 plots archived Dice scores from real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The [numerical selection record](results/supplementary_20261130/qualitative_selection.json) is public; image and mask pixels remain in the authorized local archive.
+The revised manuscript Fig. 7 displays actual model-generated binary masks and archived Dice scores from real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The [numerical selection record](results/supplementary_20261130/qualitative_selection.json) is public; original image and expert annotation pixels remain in the authorized local archive.
 
 
 ### F. Extended statistical sensitivity and literature context
