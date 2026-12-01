@@ -5,11 +5,21 @@ Research code and verified experimental evidence accompanying the manuscript pre
 
 **Authors (manuscript):** Agus Perdana Windarto, Sobihatun Nur Abdul Salam, Mesran, Junhai Wang, and Titus Kristanto.
 
-## Research question and contribution
+## Research questions and main contributions
 
-Does source-calibrated reliability-guided skip fusion improve cross-dataset polyp segmentation beyond pooling training datasets alone? DCRB-Net extends a compact U-Net-style encoder–decoder with three ReliabilityBoundarySkip (RBS) modules, source-only exponential moving-average (EMA) feature statistics, spatial reliability and boundary gates, an auxiliary edge head, and photometric prediction consistency. Encoder widths are 24, 48 and 96; bottleneck width is 192. Source statistics are updated only on labeled training sources and frozen at validation and inference. Reliability is a feature-weighting signal, not calibrated clinical uncertainty.
+**C1 — Source-only reliability-guided boundary fusion.** DCRB-Net integrates three encoder-only ReliabilityBoundarySkip modules, source EMA feature statistics, channel-calibrated reliability and a local boundary gate. Relative to pooled U-Net, its joint architecture and training objective improve external Dice by 4.29 pp, IoU by 4.83 pp and BF1 by 5.77 pp. This is not proof that every module helps.
 
-The principal motivation is de Araujo Junior et al. (2025), [Colorectal polyp segmentation with different dataset combinations](https://doi.org/10.1007/s42979-025-04177-w). The target-journal companion study is Sushama and Menon (2024), [Flexible colon polyp detection: A dual mode approach](https://doi.org/10.1007/s42979-024-02932-z). Neither study's full comparator suite is reproduced here; their published scores must not be treated as matched measurements.
+**C2 — Controlled separation of source-pooling and configuration effects.** Nine matched-budget main runs separate source pooling from the additional full-configuration effect on the same held-out ETIS records. Pooling alone changes mean Dice by −0.98 pp. Grouping duplicate image hashes and frozen-prediction examples expose heterogeneous outcomes.
+
+**C3 — Complete component and accuracy–cost assessment.** Fifteen one-component ablations, paired exploratory inference and forward-efficiency evaluation quantify positive and negative findings; the full model has 1.279 M parameters and 7.40 ms batch-one forward latency on Tesla T4. No variant was selected using ETIS.
+
+| Research question | Contribution | Manuscript evidence |
+|---|---|---|
+| RQ1: Does source pooling improve external segmentation at matched optimizer-update budget? | C2 | Table 3, Figs. 5–7 |
+| RQ2: Does the full configuration improve overlap and boundary fidelity beyond pooled U-Net? | C1 | Tables 3–4, Figs. 5–7 |
+| RQ3: What are component effects and computational trade-offs? | C3 | Tables 5–7, Fig. 8 |
+
+The primary motivation is de Araujo Junior et al. (2025), [Colorectal polyp segmentation with different dataset combinations](https://doi.org/10.1007/s42979-025-04177-w). The target-journal companion study is Sushama and Menon (2024), [Flexible colon polyp detection: A dual mode approach](https://doi.org/10.1007/s42979-024-02932-z). These are literature references, not independently reproduced experimental comparators. The actual controls are single-source and pooled U-Net.
 
 ## Research framework
 
@@ -17,7 +27,8 @@ The principal motivation is de Araujo Junior et al. (2025), [Colorectal polyp se
 2. Create fixed source-wise training/validation partitions; reserve ETIS-Larib entirely for external evaluation.
 3. Train U-Net Kvasir-only, U-Net pooled, and DCRB-Net pooled under the same optimizer-update budget and seeds.
 4. Select checkpoints by validation Dice only; evaluate frozen checkpoints on ETIS-Larib.
-5. Aggregate per-image Dice/IoU across three seeds. Compare the data-pooling contrast and architecture contrast separately.
+5. Aggregate per-image Dice/IoU across three seeds and compare the two contrasts separately.
+6. Evaluate frozen main-run predictions (boundary metrics, qualitative cases, paired inference and forward efficiency) and 15 component interventions. All 24 runs are verified.
 
 ## Data and partitions
 
@@ -91,29 +102,35 @@ Full-precision data: [per-seed CSV](results/per_seed.csv), [aggregate CSV](resul
 
 Each value is a mean over the corresponding validation or external records. The pooled validation comparisons share the same 323 records; the Kvasir-only validation results use 200 records. The external comparison uses identical 196 ETIS records for every run.
 
-## Visual evidence and figure guide
+## Visual evidence and manuscript figure guide
 
-All nine figures below are included in PNG and SVG format; the six numerical plots are generated from recorded experimental outputs. The three method diagrams are original study schematics, not measured performance. Their original filenames predate the manuscript's final figure numbering.
+The following diagrams and quantitative plots correspond to the December 2026 Springer manuscript preparation. Files in figures/manuscript use manuscript numbering. Original earlier plots remain available for provenance.
 
 ### A. Research framework and architecture (manuscript Figs. 2–4)
 
-![Research framework](figures/Fig1_Research_Framework_DCRB.png)
+![Executed research framework](figures/manuscript/Fig2.png)
 
-**Manuscript Fig. 2 — Research framework.** The principal and companion studies motivate the research gap, followed by proposed reliability-guided fusion, controlled experiments and external evaluation. The diagram predates the supplementary evaluation. PolypGen remains untested; boundary and efficiency evaluations and all 15 ablations are complete. [SVG](figures/Fig1_Research_Framework_DCRB.svg).
+**Fig. 2 — Executed research framework.** Audited 1,808 image–mask pairs, source-wise fixed splits, three main configurations, five one-component interventions, validation-only selection, external evaluation, and RQ-aligned outputs. Solid arrows denote executed workflows; dashed arrows indicate literature motivation.
 
-![Primary reference pipeline](figures/Fig2_Primary_Reference_Study_Pipeline.png)
+![Primary reference conceptual framework](figures/manuscript/Fig3.png)
 
-**Manuscript Fig. 3 — Primary reference pipeline.** Conceptual redrawing of the reference study's dataset-combination and algorithm-comparison process. This is not a reconstruction of its individual networks or an executed nine-algorithm reproduction. [SVG](figures/Fig2_Primary_Reference_Study_Pipeline.svg).
+**Fig. 3 — Primary reference framework.** Conceptual depiction of the dataset-combination study [13] with nine independently evaluated algorithms. The original architectures and training configurations were not reproduced as matched comparators.
 
-![DCRB-Net architecture](figures/Fig3_Proposed_DCRB_Net_Architecture.png)
+![DCRB-Net architecture](figures/manuscript/Fig4.png)
 
-**Manuscript Fig. 4 — Proposed DCRB-Net.** Encoder–decoder with three source-statistic-calibrated ReliabilityBoundarySkip modules, segmentation and auxiliary edge heads, and training-only source EMA updates. [SVG](figures/Fig3_Proposed_DCRB_Net_Architecture.svg).
+**Fig. 4 — Proposed DCRB-Net.** Three encoder/decoder stages with widths 24/48/96, a 192-channel bottleneck and three RBS modules. RBS uses only encoder features: normalized content C, local disagreement Q, appearance deviation A, and broadcast source dispersion V̂. The reliability branch estimates P and R = P/(1+V̂); the boundary gate G derives from Q. Fused skip output is the 1×1 projection of S·(0.5+0.5R)+0.5C·G. EMA updates use training sources only; frozen statistics are used during validation and testing. Named signal ports refer to the same tensors and avoid ambiguous crossings. [Vector PDF](figures/manuscript/Fig4.pdf) · [SVG](figures/manuscript/Fig4.svg) · [Matplotlib source](scripts/draw_manuscript_fig4.py).
 
-Manuscript Fig. 1 (dataset examples) is retained in the local research archive. It contains original medical-image and annotation pixels; redistribution permissions for these examples have not yet been documented. No private CVC masks or raw dataset images are redistributed here.
+**Fig. 1** (dataset examples) and **Fig. 7** (actual frozen predictions on ETIS #40, #60 and #10) remain in the authorized local research archive and submission files. No restricted medical image or mask pixels are redistributed publicly.
 
 ### B. Quantitative results
 
-**External comparison.** The mean ± sample SD chart shown in the verified-results section compares Dice and IoU on identical ETIS records. [PNG](figures/etis_comparison.png) · [SVG](figures/etis_comparison.svg).
+![Manuscript Fig. 5](figures/manuscript/Fig5.png)
+
+**Fig. 5.** External ETIS Dice and IoU, mean ± sample SD across three seeds. External Dice gains over pooled U-Net are 7.84, 3.88 and 1.17 pp for seeds 42, 123 and 2025.
+
+![Manuscript Fig. 6](figures/manuscript/Fig6.png)
+
+**Fig. 6.** Equal-image-hash-weighted paired external contrasts with pointwise 95% bootstrap intervals, conditional on the observed trained models. Not independent seed-level or patient-level confidence intervals.
 
 ![External scores per seed](figures/etis_per_seed.png)
 
@@ -163,7 +180,7 @@ The exploratory analysis groups 196 ETIS records into 193 exact image hashes and
 
 ### E. Complete component ablation (manuscript Table 5 and Fig. 8)
 
-![Paired seed-wise ETIS Dice differences](figures/DCRB_ablation_delta.png)
+![Manuscript Fig. 8](figures/manuscript/Fig8.png)
 
 **Manuscript Fig. 8.** Paired ablation-minus-full-model ETIS Dice differences in percentage points. Positive values favor the intervention on the fixed test records; diamonds denote seed means. [SVG](figures/DCRB_ablation_delta.svg) · [600 dpi PNG](figures/DCRB_ablation_delta.png). Regenerate with `python scripts/plot_ablation.py` from the repository root.
 
@@ -218,4 +235,4 @@ The completed main study covers three controlled configurations × three seeds. 
 - Bernal et al. (2015), Computerized Medical Imaging and Graphics 43, 99–111. DOI: 10.1016/j.compmedimag.2015.02.007.
 - Ali et al. (2023), Scientific Data 10, 75. DOI: 10.1038/s41597-023-01981-y.
 
-See [bibliography](references/DCRB_Net_References.bib). Dataset ownership and terms remain with the original providers; no license for redistributing restricted medical images or annotations is granted by this repository. The manuscript is in preparation.
+See [bibliography](references/DCRB_Net_References.bib), updated with the 36 cited manuscript records and the required [Kvasir-SEG dataset article](https://doi.org/10.1007/978-3-030-37734-2_37). Dataset ownership and terms remain with the original providers; no license for redistributing restricted medical images or annotations is granted by this repository. The manuscript is in preparation.
