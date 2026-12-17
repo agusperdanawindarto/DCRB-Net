@@ -1,244 +1,161 @@
 # DCRB-Net
 **Domain-Consistency and Reliability-Guided Boundary Fusion for Cross-Dataset Colorectal Polyp Segmentation**
 
-Research code and verified experimental evidence accompanying the manuscript prepared for *SN Computer Science*. This repository documents the completed controlled experiment, not a claim of publication or state-of-the-art performance.
+**Latest experimental revision: 17 December 2026 — OSV-01 / QV-01.** Research evidence for the manuscript prepared for *Signal, Image and Video Processing* (SIVP). Not a publication, clinical-use, or universal state-of-the-art claim.
 
 **Authors (manuscript):** Agus Perdana Windarto, Sobihatun Nur Abdul Salam, Mesran, Junhai Wang, and Titus Kristanto.
 
-## Research questions and main contributions
+> The current proposed DCRB-Net is an extension of an independent MBRSNet reconstruction, **not** the earlier U-Net/RBS architecture. The previous 24 runs, code, figures and results are preserved as [historical evidence](README_LEGACY.md). Do not interpret their ablations as ablations of the revised method.
 
-**C1 — Source-only reliability-guided boundary fusion.** DCRB-Net integrates three encoder-only ReliabilityBoundarySkip modules, source EMA feature statistics, channel-calibrated reliability and a local boundary gate. Relative to pooled U-Net, its joint architecture and training objective improve external Dice by 4.29 pp, IoU by 4.83 pp and BF1 by 5.77 pp. This is not proof that every module helps.
+## Main results
 
-**C2 — Controlled separation of source-pooling and configuration effects.** Nine matched-budget main runs separate source pooling from the additional full-configuration effect on the same held-out ETIS records. Pooling alone changes mean Dice by −0.98 pp. Grouping duplicate image hashes and frozen-prediction examples expose heterogeneous outcomes.
+On 196 retrospective ETIS-Larib records, the frozen proposed checkpoint achieved **74.62% mean Dice and 66.86% mean IoU**, versus 69.08% and 62.07% for the reconstructed MBRSNet. The full-precision gains are **+5.55 and +4.79 percentage points**. The 95% paired image-hash-group bootstrap interval for Dice gain is 2.76–8.58 pp; the Bonferroni-adjusted one-sided lower bound is +1.95 pp. All nine executed comparisons have positive conditional bounds. Seed-population or patient-level superiority is **not established**.
 
-**C3 — Complete component and accuracy–cost assessment.** Fifteen one-component ablations, paired exploratory inference and forward-efficiency evaluation quantify positive and negative findings; the full model has 1.279 M parameters and 7.40 ms batch-one forward latency on Tesla T4. No variant was selected using ETIS.
+![Executed ETIS comparison, including historical configurations and revised proposed model](figures/revised_20261217/Fig3_ETIS_Comparison.png)
 
-| Research question | Contribution | Manuscript evidence |
+
+## Research questions and contributions
+
+| RQ | Contribution / evidence | Interpretation |
 |---|---|---|
-| RQ1: Does source pooling improve external segmentation at matched optimizer-update budget? | C2 | Table 3, Figs. 5–7 |
-| RQ2: Does the full configuration improve overlap and boundary fidelity beyond pooled U-Net? | C1 | Tables 3–4, Figs. 5–7 |
-| RQ3: What are component effects and computational trade-offs? | C3 | Tables 5–7, Fig. 8 |
-
-The primary motivation is de Araujo Junior et al. (2025), [Colorectal polyp segmentation with different dataset combinations](https://doi.org/10.1007/s42979-025-04177-w). The target-journal companion study is Sushama and Menon (2024), [Flexible colon polyp detection: A dual mode approach](https://doi.org/10.1007/s42979-024-02932-z). These are literature references, not independently reproduced experimental comparators. The actual controls are single-source and pooled U-Net.
+| RQ1 | Joint domain consistency (DC) and reliability-guided boundary fusion (RB); matched source training, C4 selection, OSV-01 | Positive observed joint effect; not an independently isolated module effect |
+| RQ2 | Nine executed comparators on common ETIS records; 193 hash-group bootstrap | Highest observed overlap among tested configurations, not universal SOTA |
+| RQ3 | Precision, recall, FP/FN, empty masks, stability and parameter trade-offs | Fewer FP and only 129 additional parameters, but reduced recall and mixed stability |
 
 ## Research framework
 
-1. Audit dataset provenance, pair identities and exact file hashes.
-2. Create fixed source-wise training/validation partitions; reserve ETIS-Larib entirely for external evaluation.
-3. Train U-Net Kvasir-only, U-Net pooled, and DCRB-Net pooled under the same optimizer-update budget and seeds.
-4. Select checkpoints by validation Dice only; evaluate frozen checkpoints on ETIS-Larib.
-5. Aggregate per-image Dice/IoU across three seeds and compare the two contrasts separately.
-6. Evaluate frozen main-run predictions (boundary metrics, qualitative cases, paired inference and forward efficiency) and 15 component interventions. All 24 runs are verified.
 
-## Data and partitions
+- Historical: Kvasir-SEG (800/200 train/validation), pooled with CVC-ClinicDB (489/123 additional); eight configurations × three seeds (42, 123, 2025).
+- Revised: PolypGen C1–C3 positive-mask training (976: 251/269/456); C4 development (146). Of 1,241 candidates, 118 empty masks and one resize-loss mask were excluded; C4 attrition 81/227. C5–C6 locked.
+- ETIS-Larib: 196 records, 193 exact image hashes, 392 image/mask file hashes verified, zero exact image-byte overlap with audited PolypGen C1–C4. Patient independence and near-duplicates not established. Historical ETIS reuse makes this retrospective, not a new prospective test.
 
-| Dataset | Total | Train | Validation | External test |
-|---|---:|---:|---:|---:|
-| Kvasir-SEG | 1,000 | 800 | 200 | 0 |
-| CVC-ClinicDB | 612 | 489 | 123 | 0 |
-| ETIS-Larib | 196 | 0 | 0 | 196 |
-| Total | 1,808 | 1,289 | 323 | 196 |
+## Proposed method
 
-U-Net Kvasir-only uses 800 training and 200 validation images; both pooled arms use 1,289 training and 323 validation images. All nine runs use the same 196 external ETIS records. Source-wise image-level 80:20 splits use split seed 2025. The training seed does not change the split. Exact-byte cross-split duplicate checking passed; patient/video independence and perceptual near-duplicate exclusion remain unverified. ETIS contains 193 unique image hashes among 196 records, so the 196-record evaluation should not be represented as 196 independent patients.
+![Reconstructed MBRSNet baseline and proposed DCRB-Net with DC and RB](figures/revised_20261217/Fig2_Architecture.png)
 
-Source mounts: [Kvasir-SEG](https://www.kaggle.com/datasets/ipythonx/kvasirseg), [CVC images](https://www.kaggle.com/datasets/doansang/cvc-clinicdb), [ETIS-Larib](https://www.kaggle.com/datasets/nguyenvoquocduong/etis-laribpolypdb). The public CVC mirror is used for **images only**; correct expert masks and original SHA256 manifest are provided through a restricted research-only CVC dataset. Obtain authorized access from the study team and respect source dataset terms. Raw images, private masks, credentials and machine-specific paths are intentionally excluded. The path-stripped public manifests are audit derivatives, not byte-identical copies of the private original manifest.
+The common reconstruction uses PVTv2-B2 (channels 64/128/320/512), cross-guided multi-branch (CGMB), region and signed-distance-field (SDF) decoders, boundary-aware weighting (BAWA) and semantic-guidance feature aggregation (SGFA). It is independently implemented, not official MBRSNet code.
 
-## Experimental protocol
+Baseline BAWA blends fused features F and their elementwise square with attention A: G = A ⊙ F² + (1−A) ⊙ F. Proposed RB modifies only the finest blend: r = sigmoid(Wr * stopgrad(Z) + br), Ae = A ⊙ r, GP = Ae ⊙ F² + (1−Ae) ⊙ F. The detached SDF feature head adds 128 weights and one bias. Reliability is a supervised proxy, not a calibrated probability.
 
-| Item | Executed setting |
+Both arms use paired appearance views (brightness and contrast U(0.8,1.2), geometry fixed) and Lpair = mean of two supervised BCE + soft Dice + SDF MSE objectives. Proposed adds LDC = mean absolute mask-probability difference + mean absolute SDF difference, and LR = symmetric reliability MSE. Target b = exp(−resize(|d*|)/τb); r* = stopgrad(exp(−|A−b|/τe−|A−A′|/τc)). P objective = Lpair + 0.1 LDC + 0.1 LR; τb=0.2, τe=τc=0.25. B1 uses Lpair only. Inference is single-view. No independent DC-only/RB-only superiority is established.
+
+## Executed experimental protocol
+
+| Setting | Matched B1 / P |
 |---|---|
-| Input and mask | RGB 256 × 256, scale RGB to [0,1], bilinear image / nearest-neighbor mask resize; mask intensity threshold ≥127 |
-| Training seeds | 42, 123, 2025 |
-| Optimizer | AdamW, learning rate 2e-4, weight decay 1e-4 |
-| Batch and budget | Batch 8; 100 optimizer batches per epoch for each arm |
-| Epochs and selection | Maximum 60; early-stopping patience 10; best validation Dice |
-| LR scheduler | ReduceLROnPlateau, factor 0.5, patience 3 |
-| Augmentation | Paired random horizontal/vertical flips |
-| Baseline loss | BCEWithLogits + soft Dice loss |
-| Proposed loss | Baseline loss + 0.20 boundary BCE + 0.10 photometric consistency every fourth mini-batch |
-| EMA | 0.05; training-source mean stored in FP32 |
-| Evaluation | Mean per-image Dice and IoU, sigmoid probability >0.5 |
-| Checkpoint | Atomic latest state every 10 batches and epoch boundary; best state by validation Dice |
+| Seed | 42 |
+| Initialization | Shared ImageNet-pretrained PVTv2-B2 |
+| Input | RGB 352 × 352, ImageNet normalization |
+| Optimizer | Adam, LR 0.0001; microbatch 1, accumulation 4 |
+| Precision | AMP FP16, initial scale 128 |
+| Budget | 12 epochs / 2,928 optimizer updates per arm; 11,712 matched base-image draws |
+| Checkpoint selection | C4 Dice only: B1 epoch 6 (step 1464); P epoch 10 (step 2440) |
+| ETIS inference | Frozen 352 inputs; bilinear float32 probabilities to 256 × 256, align_corners=False; threshold >0.5; nearest GT, intensity ≥127 |
+| Metrics | Macro per-record Dice/IoU, pooled pixel precision/recall; epsilon 1e-6 |
+| Uncertainty | 20,000 bootstrap draws, seed 20261217; 193 exact-image-hash groups; Bonferroni one-sided quantile 0.05/9 |
 
-Each pooled epoch draws a deterministic shuffled subset of 800 training observations, rather than traversing all 1,289 images, to match the baseline's optimizer-update budget. The proposed consistency term adds an auxiliary forward pass; equal optimizer updates do not imply equal FLOPs. Training used Kaggle CUDA/Tesla T4, with original source notebook preserved. Proposed runs use the AMP/EMA dtype correction and pass an on-GPU regression check.
+OSV-01 performed 392 new frozen inference evaluations (196 × 2), reused 24 historical runs, and performed zero optimizer updates. Historical arms used different source data, 256-pixel inputs and AdamW; their comparisons do not isolate causal architecture effects. No ETIS threshold fitting or tuning.
 
-## Verified main results — 9/9 runs (24/24 total including ablations)
+## RQ1: Matched development
 
-All values below are percentages, mean ± sample standard deviation across seeds (not confidence intervals).
+| C4 metric | B1 | Proposed |
+|---|---:|---:|
+| Final epoch Dice (%) | 59.71 | 61.33 |
+| Final epoch IoU (%) | 50.93 | 52.12 |
+| Best validation Dice (%) | 62.27 | 65.45 |
+| Selected epoch | 6 | 10 |
 
-| Model | Validation Dice | Validation IoU | ETIS Dice | ETIS IoU |
-|---|---:|---:|---:|---:|
-| U-Net Kvasir-only | 79.95 ± 0.86 | 69.84 ± 1.04 | 39.19 ± 1.16 | 31.10 ± 1.30 |
-| U-Net pooled | 81.03 ± 0.62 | 71.16 ± 0.80 | 38.21 ± 1.39 | 29.96 ± 1.73 |
-| **DCRB-Net pooled** | **83.52 ± 0.16** | **74.69 ± 0.17** | **42.50 ± 3.93** | **34.79 ± 3.87** |
+![Matched development trajectories](figures/revised_20261217/Fig4_Development_Curve.png)
 
-![External ETIS Dice and IoU, mean and sample SD](figures/etis_comparison.png)
+The original 80% C4 competency target was not met; proposed was 6.44 pp below B1 at epoch 6. Failed loss/calibration diagnostics were not adopted.
 
-Compared with pooled U-Net, DCRB-Net improves mean external Dice by **4.29 percentage points** and mean external IoU by **4.83 points**. The external Dice improvement is observed for all three seeds, but cross-seed dispersion increases. Pooling alone changes mean external Dice by −0.98 points relative to the single-source control. The single-source validation set differs from the pooled validation set; direct comparisons between those internal validation averages are not equivalent. Exploratory conditional statistical comparisons are reported below; no patient-level significance, clinical readiness, or component-specific causal effect is claimed.
+## RQ2: All executed ETIS configurations
 
-### Per-seed external Dice (%)
+Scores are percentages, averaged over per-image scores and available seeds; gains and conditional adjusted lower bounds (LB) are Dice percentage points relative to each comparator. The two revised arms are single-seed; legacy results are three-seed averages.
 
-| Model | Seed 42 | Seed 123 | Seed 2025 |
-|---|---:|---:|---:|
-| U-Net Kvasir-only | 40.00 | 39.72 | 37.86 |
-| U-Net pooled | 39.20 | 36.63 | 38.80 |
-| DCRB-Net pooled | 47.03 | 40.50 | 39.98 |
-
-Full-precision data: [per-seed CSV](results/per_seed.csv), [aggregate CSV](results/aggregate.csv), [all metrics JSON](results/DCRB_FINAL_AGGREGATE_9_RUNS.json), and [run provenance](results/run_index.json).
-
-## Full per-seed evaluation
-
-| Model | Seed | Validation Dice (%) | Validation IoU (%) | ETIS Dice (%) | ETIS IoU (%) |
+| Method | Dice (%) | IoU (%) | Seeds | P Dice gain (pp) | Adjusted LB (pp) |
 |---|---:|---:|---:|---:|---:|
-| U-Net Kvasir-only | 42 | 78.96 | 68.65 | 40.00 | 32.01 |
-| U-Net Kvasir-only | 123 | 80.55 | 70.55 | 39.72 | 31.68 |
-| U-Net Kvasir-only | 2025 | 80.32 | 70.32 | 37.86 | 29.61 |
-| U-Net pooled | 42 | 80.57 | 70.58 | 39.20 | 30.95 |
-| U-Net pooled | 123 | 80.79 | 70.84 | 36.63 | 27.96 |
-| U-Net pooled | 2025 | 81.74 | 72.07 | 38.80 | 30.97 |
-| DCRB-Net pooled | 42 | 83.36 | 74.54 | 47.03 | 39.25 |
-| DCRB-Net pooled | 123 | 83.69 | 74.87 | 40.50 | 32.78 |
-| DCRB-Net pooled | 2025 | 83.51 | 74.66 | 39.98 | 32.34 |
+| U-Net Kvasir-only | 39.19 | 31.10 | 3 | +35.43 | +30.34 |
+| U-Net pooled | 38.21 | 29.96 | 3 | +36.41 | +31.49 |
+| Legacy DCRB-Net | 42.50 | 34.79 | 3 | +32.12 | +26.84 |
+| Legacy: no source dispersion | 45.26 | 37.00 | 3 | +29.36 | +24.63 |
+| Legacy: no spatial reliability | 42.66 | 34.82 | 3 | +31.97 | +26.88 |
+| Legacy: no boundary gate | 41.25 | 33.26 | 3 | +33.37 | +28.17 |
+| Legacy: no boundary loss | 45.49 | 37.47 | 3 | +29.13 | +24.26 |
+| Legacy: no photometric consistency | 42.30 | 34.01 | 3 | +32.32 | +27.32 |
+| MBRSNet reconstruction (B1) | 69.08 | 62.07 | 1 | +5.55 | +1.95 |
+| **DCRB-Net (proposed P)** | 74.62 | 66.86 | 1 | — | — |
 
-Each value is a mean over the corresponding validation or external records. The pooled validation comparisons share the same 323 records; the Kvasir-only validation results use 200 records. The external comparison uses identical 196 ETIS records for every run.
+![Paired ETIS Dice differences and conditional evidence](figures/revised_20261217/Supplement_OSV01_Paired_ETIS_Evidence.png)
 
-## Visual evidence and manuscript figure guide
+Against B1: 113 records improved, 69 worsened and 14 tied. The primary matched contrast is B1 vs P, not P vs historical variants. Removing source dispersion or boundary loss improved the legacy model; those negative findings remain archived.
 
-The following diagrams and quantitative plots correspond to the December 2026 Springer manuscript preparation. Files in figures/manuscript use manuscript numbering. Original earlier plots remain available for provenance.
+### Published results — context only, not retrained comparators
 
-### A. Preprocessing, research framework and architecture (manuscript Figs. 1–4)
+| Method | ETIS Dice (%) | ETIS IoU (%) |
+|---|---:|---:|
+| Original MBRSNet (Lin & Ma, 2026) | 76.55 | 68.65 |
+| MBRSNet Lite | 71.72 | 63.47 |
+| FreqPolyp (Huang et al., 2026) | 83.10 | 71.10 |
+| SAFNet (Jia et al., 2026) | NR | 75.87 |
+| Reconstructed MBRSNet (B1) | 69.08 | 62.07 |
+| DCRB-Net (P) | 74.62 | 66.86 |
 
-![Actual preprocessing summaries](figures/manuscript/Fig1.png)
+NR = not reported in accessible SAFNet abstract. Original MBRSNet, FreqPolyp and SAFNet report higher overlap than our proposed result on available metrics. Training protocols are not equivalent; no direct ranking or SOTA superiority claim is made. SAFNet full text and implementation were not available in the source audit.
 
-**Fig. 1 — Actual preprocessing summaries.** One audited image–mask pair per dataset: normalized RGB intensity distributions after bilinear resizing and scaling, and binary foreground/background proportions after nearest-neighbor resizing and threshold ≥127. These are examples, not dataset-wide estimates. Full original RGB and expert-mask panels remain in the authorized local QA archive.
+## RQ3: Error, stability and efficiency
 
-![Executed research framework](figures/manuscript/Fig2.png)
+| Metric | B1 | Proposed |
+|---|---:|---:|
+| Pixel precision (%) | 74.40 | 87.93 |
+| Pixel recall (%) | 86.87 | 83.90 |
+| FP pixels | 173,840 | 66,996 |
+| FN pixels | 76,366 | 93,606 |
+| Empty masks | 24 | 7 |
+| Parameters | 36,097,034 | 36,097,163 |
 
-**Fig. 2 — Executed research framework.** Audited 1,808 image–mask pairs, source-wise fixed splits, three main configurations, five one-component interventions, validation-only selection, external evaluation, and RQ-aligned outputs. Solid arrows denote executed workflows; dashed arrows indicate literature motivation.
+FP reduced 61.46%, precision increased 13.53 pp, recall decreased 2.96 pp and FN increased by 17,240. The head adds 129 parameters (~0.00036%); this does not make the entire architecture lightweight. Selected C4 mask/SDF perturbation decreased (0.00915/0.01211 to 0.00411/0.00604), but final-epoch stability was worse relative to B1. No calibrated confidence or clinical utility claim.
 
-![Implemented baseline versus proposed method](figures/manuscript/Fig3.png)
+## Qualitative segmentation evidence (QV-01)
 
-**Fig. 3 — Implemented baseline versus proposed method.** U-Net (B1/B2) uses raw encoder skips; DCRB-Net inserts three RBS modules, an auxiliary edge head, and intermittent photometric consistency. Shared components, proposed fusion and auxiliary training are visually distinguished; core formulas and loss terms accompany the architecture.
+![Actual binary model predictions: minimum and maximum paired Dice improvement](figures/revised_20261217/Qualitative_Prediction_Comparison.png)
 
-![DCRB-Net architecture](figures/manuscript/Fig4.png)
+![Actual binary predictions across all five rank-selected ETIS cases and five configurations](figures/revised_20261217/Fig_S4_All_Five_Qualitative_Cases.png)
 
-**Fig. 4 — Expanded baseline and proposed DCRB-Net signal flow.** Three encoder/decoder stages with widths 24/48/96, a 192-channel bottleneck and three RBS modules. RBS uses only encoder features: normalized content C, local disagreement Q, appearance deviation A, and broadcast source dispersion V̂. The reliability branch estimates P and R = P/(1+V̂); the boundary gate G derives from Q. Fused skip output is the 1×1 projection of S·(0.5+0.5R)+0.5C·G. EMA updates use training sources only; frozen statistics are used during validation and testing. Named signal ports refer to the same tensors and avoid ambiguous crossings. The PNG is a preview of the updated vector artwork used in the local LaTeX submission. Older standalone Fig4 PDF/SVG and plotting script in this repository are historical, not the current submission artwork.
+All 25 displayed masks (five cases × five seed-42 models) were checked against recorded prediction SHA-256 hashes and their Dice/IoU and confusion counts recomputed in the source audit. The three legacy models are archived predictions, while B1/P are exact frozen-checkpoint replay. Cases were rank-selected, not a random sample. Case 32 shows a substantial failure of P relative to B1; case 103 shows recovery of a missed lesion. Original RGB images and ground truth remain restricted to internal review pending rights verification. No synthetic predictions.
 
-![Actual model-generated segmentation outputs](figures/manuscript/Fig7.png)
+| ETIS case | U-Net single | U-Net pooled | Legacy DCRB | B1 | Proposed |
+|---|---:|---:|---:|---:|---:|
+| 32 | 0.00 | 7.34 | 1.37 | 91.34 | 9.96 |
+| 10 | 77.57 | 56.70 | 76.27 | 80.30 | 73.19 |
+| 139 | 48.88 | 84.98 | 0.00 | 94.69 | 95.23 |
+| 15 | 43.24 | 50.03 | 50.70 | 57.43 | 86.95 |
+| 103 | 0.00 | 0.00 | 2.06 | 0.00 | 81.72 |
 
-**Fig. 7 — Actual binary model-generated masks and Dice.** ETIS #40, #60 and #10 from the frozen seed-123 checkpoints, selected at the 10th, 50th and 90th percentile ranks of the paired DCRB-Net minus pooled U-Net Dice contrast. No original RGB or expert annotation pixels are reproduced.
+## Evidence and reproducibility
 
-### B. Quantitative results
+- [OSV-01 result audit (full precision)](results/revised_20261217/OSV01_RESULT_AUDIT.json) — aggregate metrics, nine paired comparisons, checkpoint SHA-256, inference counts and scope.
+- [ETIS aggregate CSV](results/revised_20261217/etis_aggregate.csv) — all ten executed configurations; scores stored as fractions, gains as pp.
+- [QV-01 qualitative mask audit](results/revised_20261217/QUALITATIVE_MASK_AUDIT.json) — derived public record; private runner identifiers omitted.
+- [25 mask scores and checksums CSV](results/revised_20261217/qualitative_per_case.csv).
+- [Legacy README and reproducibility instructions](README_LEGACY.md) — original 24 runs, notebooks, checkpoints, audit manifests, results and historical figures.
 
-![Manuscript Fig. 5](figures/manuscript/Fig5.png)
+The revised model/training/evaluation sources and full checkpoints remain in the authorized project archive; this update publishes derived evidence and safe figures, not a complete executable release of the revised pipeline. The source audit reports exact frozen checkpoint identities (B1 and P); see JSON. No new experiments were performed for this documentation update.
 
-**Fig. 5.** External ETIS Dice and IoU, mean ± sample SD across three seeds. External Dice gains over pooled U-Net are 7.84, 3.88 and 1.17 pp for seeds 42, 123 and 2025.
+## Limitations and data availability
 
-![Manuscript Fig. 6](figures/manuscript/Fig6.png)
+One seed for new arms; independent approximate MBRSNet reconstruction; retrospective reused ETIS; patient/video independence and perceptual overlap not established; unequal C4 positive-mask cohort attrition; no independent module attribution. Published scores differ in training protocols. ETIS mirror license metadata is Unknown; original provider terms and reproduction permission require verification. Raw medical images, annotations, private data paths, and credentials are not redistributed.
 
-**Fig. 6.** Equal-image-hash-weighted paired external contrasts with pointwise 95% bootstrap intervals, conditional on the observed trained models. Not independent seed-level or patient-level confidence intervals.
+## References
 
-![External scores per seed](figures/etis_per_seed.png)
+- Ronneberger et al., U-Net (2015), DOI [10.1007/978-3-319-24574-4_28](https://doi.org/10.1007/978-3-319-24574-4_28).
+- Lin & Ma, MBRSNet (2026), DOI [10.3390/jimaging12070278](https://doi.org/10.3390/jimaging12070278).
+- Wang et al., PVT v2 (2022), DOI [10.1007/s41095-022-0274-8](https://doi.org/10.1007/s41095-022-0274-8).
+- Jia et al., SAFNet (2026), DOI [10.1007/s11760-026-05473-5](https://doi.org/10.1007/s11760-026-05473-5).
+- Huang et al., FreqPolyp (2026), DOI [10.1111/nyas.70399](https://doi.org/10.1111/nyas.70399).
+- Ali et al., PolypGen (2023), DOI [10.1038/s41597-023-01981-y](https://doi.org/10.1038/s41597-023-01981-y).
+- Jha et al., Kvasir-SEG (2020), DOI [10.1007/978-3-030-37734-2_37](https://doi.org/10.1007/978-3-030-37734-2_37).
+- Bernal et al., CVC-ClinicDB (2015), DOI [10.1016/j.compmedimag.2015.02.007](https://doi.org/10.1016/j.compmedimag.2015.02.007).
+- [ETIS-Larib benchmark](https://polyp.grand-challenge.org/EtisLarib/).
 
-**External performance across seeds.** DCRB-Net exceeds pooled U-Net in both overlap metrics for each seed; seed 42 has the strongest DCRB-Net external result. Lines connect categorical seed labels for readability, not a temporal trend. [SVG](figures/etis_per_seed.svg).
-
-![Pooled validation learning curves](figures/pooled_validation_curves.png)
-
-**Validation learning curves.** Epoch-wise mean ± sample SD across three seeds on the same 323 pooled validation records. The band represents seed dispersion, not a confidence interval. Checkpoint selection is based on validation Dice, not ETIS. [SVG](figures/pooled_validation_curves.svg).
-
-![Training objective curves](figures/training_loss_by_model.png)
-
-**Training objective trajectories.** All nine histories are shown in three model-specific panels. The proposed loss includes edge supervision and intermittent consistency regularization; its absolute training objective is not directly comparable to the baseline objective. [SVG](figures/training_loss_by_model.svg).
-
-![ETIS per-image score distributions](figures/etis_per_image_distribution.png)
-
-**External per-record distributions.** Boxplots use each ETIS record's average score over three training seeds (196 records per model); markers show means and outliers. This illustrates score heterogeneity rather than assuming independent patients. [SVG](figures/etis_per_image_distribution.svg).
-
-![Paired external score differences](figures/etis_paired_differences.png)
-
-**Paired external improvements and failures.** Seed-averaged DCRB-Net minus pooled U-Net for the same ETIS records: Dice improves on 128, worsens on 63 and ties on 5; IoU improves on 131, worsens on 60 and ties on 5 (numerical tie tolerance 1e-9 percentage points). These are descriptive paired differences, not significance tests. [SVG](figures/etis_paired_differences.svg).
-
-### C. Duplicate-image sensitivity
-
-Three ETIS image pairs share exact image hashes but have different annotations. The primary evaluation keeps all 196 records as originally evaluated. A supplementary sensitivity analysis averages annotation-specific scores within each identical image hash and then weights all 193 distinct hashes equally.
-
-| Model | Dice, 196 records (%) | Dice, 193 hashes (%) | IoU, 196 records (%) | IoU, 193 hashes (%) |
-|---|---:|---:|---:|---:|
-| U-Net Kvasir-only | 39.19 | 39.08 | 31.10 | 31.08 |
-| U-Net pooled | 38.21 | 37.75 | 29.96 | 29.60 |
-| DCRB-Net pooled | 42.50 | 42.01 | 34.79 | 34.38 |
-
-The descriptive ranking remains unchanged after equal weighting by unique image hash. This does not establish patient independence or statistical significance. See [duplicate audit](data_audit/ETIS_DUPLICATE_LABEL_AUDIT.md), [per-seed sensitivity CSV](results/etis_duplicate_sensitivity.csv), and [descriptive summary JSON](results/etis_descriptive_summary.json).
-
-### D. Supplementary evidence — verified snapshot (30 November 2026)
-
-Frozen evaluation of the nine validation-selected checkpoints reproduced all 4,302 archived per-image overlap records (1,764 ETIS and 2,538 validation). Full prediction archives remain in the authorized local archive; only the selected nine model-generated output masks are visualized in Fig. 7. No raw medical images or private expert masks are redistributed. Boundary F1 and normalized surface Dice (NSD) use a 2-pixel tolerance on the 256 × 256 grid. HD95 excludes one-empty cases; the counts are reported because missingness differs by model. DCRB-Net external BF1 is 30.80% versus 25.03% for pooled U-Net, but one-empty cases increase from 55 to 82 of 588 evaluations. Forward latency and Conv2d MACs quantify the cost, not end-to-end clinical throughput.
-
-- [Boundary aggregate](results/supplementary_20261130/boundary_aggregate.csv)
-- [Computational efficiency](results/supplementary_20261130/computational_efficiency.csv)
-- [Evaluation protocol](results/supplementary_20261130/evaluation_protocol.json)
-- [Frozen evaluation verification](results/supplementary_20261130/frozen_verification.json)
-- [Paired exploratory statistics](results/supplementary_20261130/paired_statistics.csv)
-- [Statistical protocol and outputs](results/supplementary_20261130/statistical_analysis.json)
-- [Validated ablation ledger](results/supplementary_20261130/ablation_ledger.json) — 15/15 PASS; all planned supplementary training complete.
-
-The exploratory analysis groups 196 ETIS records into 193 exact image hashes and conditions on the three trained seeds. The architecture Dice contrast is +4.25 percentage points (pointwise 95% bootstrap interval 2.34–6.20); the seed-level exact two-sided p-value is 0.25 before correction. Image-hash groups are not known to be independent patients. All 15 one-component interventions passed local artifact verification (11 files/run; 1,808 manifest pairs; same fixed split, three seeds, Tesla T4 CUDA). No TPU results were pooled. Full DCRB-Net remains the originally evaluated proposed configuration. Removal of source dispersion and boundary loss increases ETIS Dice at all three seeds; the boundary gate has a favorable mean association but not uniformly across seeds. Spatial reliability and photometric consistency have mixed effects. The exact paired seed sign-flip test (eight patterns, five Dice comparisons with Holm adjustment) is exploratory, with minimum unadjusted two-sided p=0.25. No ablation is selected on ETIS. Ablation overlap results cannot establish component-specific boundary improvements. Independent checkpoint inference is not part of the ablation verification; medical images and masks remain restricted.
-
-### E. Complete component ablation (manuscript Table 5 and Fig. 8)
-
-![Manuscript Fig. 8](figures/manuscript/Fig8.png)
-
-**Manuscript Fig. 8.** Paired ablation-minus-full-model ETIS Dice differences in percentage points. Positive values favor the intervention on the fixed test records; diamonds denote seed means. [SVG](figures/DCRB_ablation_delta.svg) · [600 dpi PNG](figures/DCRB_ablation_delta.png). Regenerate with `python scripts/plot_ablation.py` from the repository root.
-
-| Configuration | Seed 42 | Seed 123 | Seed 2025 | ETIS Dice mean ± SD (%) | ETIS IoU mean ± SD (%) | Δ Dice (pp) |
-|---|---:|---:|---:|---:|---:|---:|
-| Full DCRB-Net | 47.03 | 40.50 | 39.98 | 42.50 ± 3.93 | 34.79 ± 3.87 | 0.00 |
-| No Source Dispersion | 48.31 | 44.15 | 43.32 | 45.26 ± 2.67 | 37.00 ± 2.53 | 2.76 |
-| No Spatial Reliability | 43.80 | 43.36 | 40.81 | 42.66 ± 1.61 | 34.82 ± 1.51 | 0.15 |
-| No Boundary Gate | 43.39 | 40.22 | 40.15 | 41.25 ± 1.85 | 33.26 ± 1.13 | -1.25 |
-| No Boundary Loss | 47.30 | 44.63 | 44.54 | 45.49 ± 1.57 | 37.47 ± 1.49 | 2.99 |
-| No Photometric Consistency | 46.78 | 43.10 | 37.03 | 42.30 ± 4.92 | 34.01 ± 4.37 | -0.20 |
-
-[Per-seed overlap CSV](results/supplementary_20261130/ablation_per_seed.csv) · [Aggregate CSV](results/supplementary_20261130/ablation_aggregate.csv) · [Paired seed statistics](results/supplementary_20261130/ablation_summary.json)
-
-The revised manuscript Fig. 7 displays actual model-generated binary masks and archived Dice scores from real frozen-checkpoint predictions for ETIS #40, #60 and #10 (seed 123), illustrating negative, tied and positive paired Dice contrasts. The [numerical selection record](results/supplementary_20261130/qualitative_selection.json) is public; original image and expert annotation pixels remain in the authorized local archive.
-
-
-### F. Extended statistical sensitivity and literature context
-
-[Extended statistical results](results/supplementary_20261130/extended_ablation_statistics.json) use the 193 exact-image-hash groups, 100,000 bootstrap draws and 100,000 group sign-flips per contrast, with a separate Holm family of five ablation Dice tests. Removing source dispersion (+2.73 pp; pointwise 95% interval 1.32–4.21; adjusted group p=0.00092) or boundary loss (+2.94 pp; 1.53–4.43; adjusted group p=0.00045) improves conditional ETIS overlap; the other intervals span zero. These are retrospective, fixed-seed conditional results, not patient-level or seed-level superiority. All adjusted seed p-values equal 1. Leave-one-seed-out architecture Dice contrasts remain positive (+2.33 to +5.83 pp). Common-defined HD95 contrasts are negative in each seed (−31.57, −19.91, −5.03 px; n=162, 168, 157 paired records); empty predictions remain a limitation. [Reanalysis script](scripts/extended_statistics.py) requires the authorized local archive.
-
-Literature context only (not matched experiments; excluded from quantitative comparison tables): FreqPolyp (Huang et al., 2026, DOI 10.1111/nyas.70399) reports ETIS Dice/IoU 83.1/71.1%; IECFNet (Liu et al., 2024, DOI 10.1038/s41598-024-62331-5) reports ETIS Dice 70.7% with 1,450 source training images and 352×352 inputs. These published values are higher than DCRB-Net's observed 42.50% Dice; protocol and metric equivalence has not been established. No cross-study ranking is presented. Quantitative comparisons are restricted to the three directly evaluated main configurations and five component interventions; DCRB-Net has the highest mean Dice among the three main configurations, not among all ablations or published methods. No SOTA superiority is claimed; matched contemporary retraining and independent external validation remain necessary.
-
-## Repository layout and reproducibility
-
-- `notebooks/`: nine exact executed-configuration notebooks and kernel metadata plus the preserved reference notebook.
-- `results/runs/`: original per-image metrics, history, run configuration, preflight, metric JSON, original artifact checksum ledger and local verification report for each run.
-- `data_audit/`: path-stripped source hash manifest, verified hash mapping, fixed split assignments and audit summary.
-- `checkpoints/`: original validation-selected best checkpoints for the nine runs. Latest resume checkpoints remain in the local research archive; their SHA256 values are retained in the run index and original artifact ledgers. Checkpoints contain Python-serialized training state; only load from a trusted source after checking SHA256. Do not load arbitrary pickle files.
-- `figures/`: plots generated from verified numerical results, not synthetic prediction examples.
-- `scripts/`: independent result verification and plot generation.
-- `references/`: manuscript bibliography.
-
-To reproduce a run, create an authorized private Kaggle notebook, attach the four dataset sources specified in its kernel metadata, enable CUDA GPU, disable internet, and run the notebook for the chosen seed. A full SHA256 preflight must pass before training. The original research notebook is a reference, not the final Kaggle configuration. Executed notebooks are private, and reproduction requires appropriate dataset access. See the run index for exact kernel identifiers.
-
-To verify the published result evidence without GPU or data downloads:
-
-```bash
-python scripts/verify_results.py
-```
-
-To regenerate the plots, install matplotlib and run `python scripts/plot_results.py`.
-
-## Scope and outstanding evidence
-
-The completed main study covers three controlled configurations × three seeds. Frozen prediction export, boundary metrics, efficiency and exploratory statistics are archived. All 15 ablations are verified (24/24 total); matched contemporary comparators and PolypGen remain untested. Patient/video independence and near-duplicate auditing remain unresolved. No clinical deployment or state-of-the-art claim is made.
-
-## References and access
-
-- de Araujo Junior et al. (2025), SN Computer Science 6, 678. DOI: 10.1007/s42979-025-04177-w.
-- Sushama and Menon (2024), SN Computer Science 5, 641. DOI: 10.1007/s42979-024-02932-z.
-- Bernal et al. (2015), Computerized Medical Imaging and Graphics 43, 99–111. DOI: 10.1016/j.compmedimag.2015.02.007.
-- Ali et al. (2023), Scientific Data 10, 75. DOI: 10.1038/s41597-023-01981-y.
-
-See [bibliography](references/DCRB_Net_References.bib), updated with the 36 cited manuscript records and the required [Kvasir-SEG dataset article](https://doi.org/10.1007/978-3-030-37734-2_37). Dataset ownership and terms remain with the original providers; no license for redistributing restricted medical images or annotations is granted by this repository. The manuscript is in preparation.
+Manuscript reference numbers in the original figures correspond to the SIVP revision, not the list order here.

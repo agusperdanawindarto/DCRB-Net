@@ -1,0 +1,254 @@
+{
+  "status": "OSV01_RESULT_AUDIT_COMPLETE",
+  "receipt_sha256": "49c21c05a8d7a0b624a11af2e9c0ef2d13a7053f7aea3ecab3e270a2f8aa0ef7",
+  "case_count": 196,
+  "hash_groups": 193,
+  "historical_runs_reused": 24,
+  "new_training_updates": 0,
+  "new_inference_evaluations": 392,
+  "metrics": {
+    "B1": {
+      "n": 196,
+      "checkpoint_sha256": "a63da3a0ba538353919a1d0fa23dbf69af4613237d4575bccf56c3c46d185b63",
+      "dice": 0.6907683388530876,
+      "iou": 0.6207076977497776,
+      "tp": 505216,
+      "fp": 173840,
+      "fn": 76366,
+      "precision": 0.7439975495393605,
+      "recall": 0.8686926349164864,
+      "empty_predictions": 24,
+      "seeds": [
+        42
+      ]
+    },
+    "P": {
+      "n": 196,
+      "checkpoint_sha256": "02ade7b8ec17e0651c842e2bde25011bd9cacd46ab6481bc4efa438d544b9f3b",
+      "dice": 0.7462211888035752,
+      "iou": 0.66863756376046,
+      "tp": 487976,
+      "fp": 66996,
+      "fn": 93606,
+      "precision": 0.879280396128093,
+      "recall": 0.8390493515961636,
+      "empty_predictions": 7,
+      "seeds": [
+        42
+      ]
+    },
+    "DCRBNet_combined": {
+      "dice": 0.4250438746656511,
+      "iou": 0.34790194232455035,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "DCRBNet_no_boundary_gate": {
+      "dice": 0.41252916850907934,
+      "iou": 0.3326219923242803,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "DCRBNet_no_boundary_loss": {
+      "dice": 0.454910461076669,
+      "iou": 0.37468039360030964,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "DCRBNet_no_photometric_consistency": {
+      "dice": 0.4230261014026396,
+      "iou": 0.34013613106767054,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "DCRBNet_no_source_dispersion": {
+      "dice": 0.4526116282113073,
+      "iou": 0.37000325064914624,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "DCRBNet_no_spatial_reliability": {
+      "dice": 0.4265619420930333,
+      "iou": 0.3482414191289407,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "UNet_Kvasir_only": {
+      "dice": 0.3919162671707139,
+      "iou": 0.3109953295378681,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    },
+    "UNet_combined": {
+      "dice": 0.3820962689003767,
+      "iou": 0.29962646533516424,
+      "seeds": [
+        42,
+        123,
+        2025
+      ]
+    }
+  },
+  "comparisons": [
+    {
+      "comparator": "B1",
+      "dice_delta_pp": 5.545284995048749,
+      "iou_delta_pp": 4.792986601068243,
+      "grouped_dice_delta_pp": 5.625614447335624,
+      "simultaneous_lower_bound_pp": 1.9518188848109563,
+      "ordinary_bootstrap_95CI_pp": [
+        2.7644564979156816,
+        8.584968996579152
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 113,
+      "worse_records": 69
+    },
+    {
+      "comparator": "DCRBNet_combined",
+      "dice_delta_pp": 32.11773141379241,
+      "iou_delta_pp": 32.07356214359097,
+      "grouped_dice_delta_pp": 32.42616414171409,
+      "simultaneous_lower_bound_pp": 26.838418906351063,
+      "ordinary_bootstrap_95CI_pp": [
+        28.07097069763755,
+        36.85973229194053
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 164,
+      "worse_records": 19,
+      "seed42_dice_delta_pp": 27.58803646976186
+    },
+    {
+      "comparator": "DCRBNet_no_boundary_gate",
+      "dice_delta_pp": 33.36920202944958,
+      "iou_delta_pp": 33.601557143617974,
+      "grouped_dice_delta_pp": 33.66363543149308,
+      "simultaneous_lower_bound_pp": 28.16690204318817,
+      "ordinary_bootstrap_95CI_pp": [
+        29.40407654412138,
+        38.050139026115104
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 167,
+      "worse_records": 14,
+      "seed42_dice_delta_pp": 31.23278070388759
+    },
+    {
+      "comparator": "DCRBNet_no_boundary_loss",
+      "dice_delta_pp": 29.131072772690615,
+      "iou_delta_pp": 29.395717016015038,
+      "grouped_dice_delta_pp": 29.487307550258567,
+      "simultaneous_lower_bound_pp": 24.25677700471435,
+      "ordinary_bootstrap_95CI_pp": [
+        25.420331875139517,
+        33.67009251605854
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 162,
+      "worse_records": 19,
+      "seed42_dice_delta_pp": 27.323286400575462
+    },
+    {
+      "comparator": "DCRBNet_no_photometric_consistency",
+      "dice_delta_pp": 32.31950874009355,
+      "iou_delta_pp": 32.850143269278945,
+      "grouped_dice_delta_pp": 32.62054503150402,
+      "simultaneous_lower_bound_pp": 27.323117734767077,
+      "ordinary_bootstrap_95CI_pp": [
+        28.47491417472014,
+        36.85952624724253
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 170,
+      "worse_records": 10,
+      "seed42_dice_delta_pp": 27.840677314633293
+    },
+    {
+      "comparator": "DCRBNet_no_source_dispersion",
+      "dice_delta_pp": 29.360956059226783,
+      "iou_delta_pp": 29.86343131113138,
+      "grouped_dice_delta_pp": 29.692083689012268,
+      "simultaneous_lower_bound_pp": 24.63144349927367,
+      "ordinary_bootstrap_95CI_pp": [
+        25.74220896115517,
+        33.75651182980338
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 168,
+      "worse_records": 13,
+      "seed42_dice_delta_pp": 26.308967224021107
+    },
+    {
+      "comparator": "DCRBNet_no_spatial_reliability",
+      "dice_delta_pp": 31.96592467105419,
+      "iou_delta_pp": 32.039614463151935,
+      "grouped_dice_delta_pp": 32.22606994929205,
+      "simultaneous_lower_bound_pp": 26.882478356514095,
+      "ordinary_bootstrap_95CI_pp": [
+        28.088636157463547,
+        36.47591378815657
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 166,
+      "worse_records": 15,
+      "seed42_dice_delta_pp": 30.823246934972794
+    },
+    {
+      "comparator": "UNet_Kvasir_only",
+      "dice_delta_pp": 35.430492163286125,
+      "iou_delta_pp": 35.764223422259185,
+      "grouped_dice_delta_pp": 35.35626318487047,
+      "simultaneous_lower_bound_pp": 30.34084550150905,
+      "ordinary_bootstrap_95CI_pp": [
+        31.43175668486971,
+        39.30316865459938
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 174,
+      "worse_records": 10,
+      "seed42_dice_delta_pp": 34.626590394119795
+    },
+    {
+      "comparator": "UNet_combined",
+      "dice_delta_pp": 36.412491990319836,
+      "iou_delta_pp": 36.901109842529564,
+      "grouped_dice_delta_pp": 36.68016632431747,
+      "simultaneous_lower_bound_pp": 31.489359616190743,
+      "ordinary_bootstrap_95CI_pp": [
+        32.63019186526514,
+        40.80463783603208
+      ],
+      "positive_grouped_conditional_evidence": true,
+      "improved_records": 173,
+      "worse_records": 9,
+      "seed42_dice_delta_pp": 35.42396137660835
+    }
+  ],
+  "positive_dice_differences": 9,
+  "conditional_positive_simultaneous_bounds": 9,
+  "all_nine_conditional_superiority": true,
+  "overall_seed_or_patient_superiority": "NOT_ESTABLISHED",
+  "limitations": "Retrospective fixed checkpoints, different training datasets/recipes, three old seeds vs single new seed, repeated historic benchmark, duplicate grouping only (no patient/video independence). Bonferroni one-sided conditional bootstrap bounds, not universal SOTA or causal novelty. No further tuning."
+}
