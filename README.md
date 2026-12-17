@@ -24,6 +24,8 @@ On 196 retrospective ETIS-Larib records, the frozen proposed checkpoint achieved
 
 ## Research framework
 
+![Executed research framework: historical, matched development and external evaluation pathways](figures/revised_20261217/Fig1_Research_Framework.png)
+
 
 - Historical: Kvasir-SEG (800/200 train/validation), pooled with CVC-ClinicDB (489/123 additional); eight configurations × three seeds (42, 123, 2025).
 - Revised: PolypGen C1–C3 positive-mask training (976: 251/269/456); C4 development (146). Of 1,241 candidates, 118 empty masks and one resize-loss mask were excluded; C4 attrition 81/227. C5–C6 locked.
